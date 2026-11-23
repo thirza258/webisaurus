@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webisaurus — Code Translation & Migration Assistant</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3592604467898331" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/main.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/syntax-theme.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/translate.css?v=20260907-v7">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-container">
+      <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
+      <nav class="navbar-nav">
+        <a href="index.html" class="nav-link">Explorer</a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="learn.html" class="nav-link">Learn</a>
+        <a href="translate.html" class="nav-link active">Translate</a>
+        <a href="agent.html" class="nav-link">Agent</a>
+      </nav>
+      <div class="navbar-actions">
+        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
+          <span>🔍</span>
+          <span>Search...</span>
+          <kbd class="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+          <span class="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="translate-layout">
+      <!-- Top Navigation Tabs -->
+      <div class="learn-tabs" style="margin-bottom: 20px;">
+        <button class="learn-tab-btn active" data-view="translate">Code Translation Workbench</button>
+        <button class="learn-tab-btn" data-view="migration">Project Migration Assistant</button>
+      </div>
+
+      <!-- VIEW 1: TRANSLATION WORKBENCH -->
+      <div id="view-translate" class="translate-view-content">
+        <div class="translate-toolbar">
+          <div class="translate-controls">
+            <div class="translate-select-group">
+              <label for="trans-source-lang">Source:</label>
+              <select id="trans-source-lang" class="learn-select">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="go">Go</option>
+                <option value="rust">Rust</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="typescript">TypeScript</option>
+              </select>
+            </div>
+            <span class="learn-arrow">→</span>
+            <div class="translate-select-group">
+              <label for="trans-target-lang">Target:</label>
+              <select id="trans-target-lang" class="learn-select">
+                <option value="go">Go</option>
+                <option value="rust">Rust</option>
+                <option value="typescript">TypeScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+              </select>
+            </div>
+            <div class="translate-select-group" style="margin-left: 12px;">
+              <label for="trans-template-select">Template:</label>
+              <select id="trans-template-select" class="learn-select">
+                <option value="error_handling">Error Handling & Try/Except</option>
+                <option value="http_api">HTTP Request & JSON</option>
+                <option value="dict_map">Dictionary / Map Iteration</option>
+                <option value="oop_class">Class & Methods</option>
+                <option value="concurrency">Async Concurrency</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="translate-run-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Translate Code</button>
+            <button id="share-trans-btn" class="action-btn">🔗 Share</button>
+          </div>
+        </div>
+
+        <!-- Split Grid -->
+        <div class="translate-split-grid">
+          <div class="translate-pane">
+            <div class="pane-topbar">
+              <span class="pane-label" id="label-source">Source Code (Python)</span>
+              <button id="copy-source-btn" class="action-btn" style="padding: 2px 8px; font-size: 0.76rem;">📋 Copy</button>
+            </div>
+            <textarea id="source-code-editor" class="translate-textarea" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+
+          <div class="translate-pane">
+            <div class="pane-topbar">
+              <span class="pane-label" id="label-target">Translated Code (Go)</span>
+              <button id="copy-target-btn" class="action-btn" style="padding: 2px 8px; font-size: 0.76rem;">📋 Copy</button>
+            </div>
+            <pre class="code-block pane-output"><code id="target-code-output"></code></pre>
+          </div>
+        </div>
+
+        <!-- Idiomaticity & Quality Analysis -->
+        <div class="analysis-card">
+          <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 12px;">Semantic & Idiomaticity Analysis</h3>
+          <div class="quality-badges">
+            <span class="quality-badge good" id="badge-syntax">✓ Syntax: Valid</span>
+            <span class="quality-badge good" id="badge-semantics">✓ Semantics: Equivalent</span>
+            <span class="quality-badge good" id="badge-idiomatic">✓ Idiomatic Design</span>
+          </div>
+          <div class="diff-explanation-box" id="diff-explanation">
+            Loading semantic analysis...
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: MIGRATION ASSISTANT -->
+      <div id="view-migration" class="translate-view-content" style="display: none;">
+        <div class="migration-container">
+          <div style="margin-bottom: 16px;">
+            <h2 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 4px;">Project-Level Migration Planner</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary);">
+              Analyze source code or project characteristics to generate a phased, risk-minimized migration strategy.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <textarea id="migration-input-code" class="translate-textarea" placeholder="Paste source project code snippets or describe your stack (e.g. Python FastAPI with Pydantic, SQLAlchemy, and asyncio)..." style="min-height: 160px;"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <button id="migration-analyze-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Analyze & Plan Migration</button>
+            <button id="copy-migration-plan-btn" class="action-btn">📋 Copy Plan</button>
+          </div>
+
+          <div id="migration-results-area" style="display: none;">
+            <h3 style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 6px;">Detected Architecture Concepts</h3>
+            <div class="detected-chips" id="migration-chips"></div>
+
+            <h3 style="font-size: 0.95rem; color: var(--text-primary); margin-bottom: 10px;">Phased Migration Strategy</h3>
+            <ol class="migration-steps" id="migration-steps-list"></ol>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p style="font-size: 0.85rem; margin-top: 8px;">
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+    </p>
+  </footer>
+
+  <script src="js/vendor/prism.min.js?v=20260907-v7" data-manual></script>
+  <script type="module" src="js/translate.js?v=20260907-v7"></script>
+</body>
+</html>

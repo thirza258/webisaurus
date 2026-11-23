@@ -82,6 +82,30 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
         action: () => { window.location.href = 'compare.html'; }
       });
     }
+    if (!q || 'learn'.includes(q) || 'curriculum'.includes(q) || 'practice'.includes(q)) {
+      items.push({
+        type: 'action',
+        title: 'Go to Language Learning Mode',
+        badge: 'Navigation',
+        action: () => { window.location.href = 'learn.html'; }
+      });
+    }
+    if (!q || 'translate'.includes(q) || 'migration'.includes(q) || 'convert'.includes(q)) {
+      items.push({
+        type: 'action',
+        title: 'Go to Code Translation & Migration',
+        badge: 'Navigation',
+        action: () => { window.location.href = 'translate.html'; }
+      });
+    }
+    if (!q || 'agent'.includes(q) || 'ai'.includes(q) || 'intelligence'.includes(q)) {
+      items.push({
+        type: 'action',
+        title: 'Go to Webisaurus Intelligence Agent',
+        badge: 'Navigation',
+        action: () => { window.location.href = 'agent.html'; }
+      });
+    }
     if (!q || 'theme'.includes(q) || 'dark'.includes(q) || 'light'.includes(q)) {
       items.push({
         type: 'action',

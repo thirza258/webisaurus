@@ -1,26 +1,40 @@
 // Webisaurus Service Worker — Offline Cache & Instant Load
-const CACHE_NAME = 'webisaurus-static-v6';
+const CACHE_NAME = 'webisaurus-static-v7';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './compare.html',
+  './learn.html',
+  './translate.html',
+  './agent.html',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './css/main.css?v=20260907-v6',
-  './css/compare.css?v=20260907-v6',
-  './css/syntax-theme.css?v=20260907-v6',
+  './css/main.css?v=20260907-v7',
+  './css/compare.css?v=20260907-v7',
+  './css/syntax-theme.css?v=20260907-v7',
+  './css/learn.css?v=20260907-v7',
+  './css/translate.css?v=20260907-v7',
+  './css/agent.css?v=20260907-v7',
   './js/theme.js',
   './js/data-loader.js',
-  './js/app.js?v=20260907-v6',
-  './js/compare.js?v=20260907-v6',
+  './js/app.js?v=20260907-v7',
+  './js/compare.js?v=20260907-v7',
+  './js/learn.js?v=20260907-v7',
+  './js/translate.js?v=20260907-v7',
+  './js/agent-ui.js?v=20260907-v7',
+  './js/agent-engine.js',
+  './js/agent-tools.js',
+  './js/intent-parser.js',
   './js/command-palette.js',
   './js/playground.js',
-  './js/vendor/prism.min.js?v=20260907-v6',
+  './js/vendor/prism.min.js?v=20260907-v7',
   './data/registry.json',
-  './data/concepts.json'
+  './data/concepts.json',
+  './data/language-profiles.json',
+  './data/semantic-knowledge.json'
 ];
 
 // Install: Cache core application shell using reload to bypass disk cache

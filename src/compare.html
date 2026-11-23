@@ -13,9 +13,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3592604467898331"
        crossorigin="anonymous"></script>
-<link rel="stylesheet" href="css/main.css?v=20260907-v6">
-  <link rel="stylesheet" href="css/compare.css?v=20260907-v6">
-  <link rel="stylesheet" href="css/syntax-theme.css?v=20260907-v6">
+<link rel="stylesheet" href="css/main.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/compare.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/syntax-theme.css?v=20260907-v7">
 </head>
 <body>
   <header class="navbar">
@@ -24,6 +24,9 @@
       <nav class="navbar-nav">
         <a href="index.html" class="nav-link">Explorer</a>
         <a href="compare.html" class="nav-link active">Compare</a>
+        <a href="learn.html" class="nav-link">Learn</a>
+        <a href="translate.html" class="nav-link">Translate</a>
+        <a href="agent.html" class="nav-link">Agent</a>
       </nav>
       <div class="navbar-actions">
         <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
@@ -105,6 +108,22 @@
         </div>
       </div>
     </div>
+
+    <!-- Semantic Model & Tradeoffs Panel (PRD Section 9 & 10) -->
+    <div class="semantic-compare-panel" id="semantic-compare-panel" style="margin-top: 24px;">
+      <div class="semantic-panel-header">
+        <h2 style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">🧠 Semantic Comparison & Under-the-Hood Model</h2>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Architectural paradigms, canonical idioms, and common pitfalls for this concept across compared languages.
+        </p>
+      </div>
+      <div class="semantic-grid" id="semantic-grid">
+        <!-- JS populates cards for active slot languages -->
+      </div>
+      <div class="semantic-actions-row" id="semantic-actions-row">
+        <!-- JS populates quick jump buttons (Learn, Translate, Agent) -->
+      </div>
+    </div>
   </main>
   
   <footer class="footer">
@@ -112,6 +131,9 @@
     <p style="font-size: 0.85rem; margin-top: 8px;">
       <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
       <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
       <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
       <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
     </p>
@@ -119,7 +141,6 @@
   
   <!-- Ad Banner -->
   <div class="site-ad-container" style="text-align:center;margin:20px auto;max-width:100%;overflow:hidden;">
-    <!-- Google AdSense -->
     <ins class="adsbygoogle"
          style="display:block"
          data-ad-client="ca-pub-3592604467898331"
@@ -129,13 +150,12 @@
     <script>
          (adsbygoogle = window.adsbygoogle || []).push({});
     </script>
-</div>
+  </div>
   
-  <!-- Infolinks -->
-  <script type="text/javascript"> var infolinks_pid = 3448935; var infolinks_wsid = 0; </script>
-  <script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
-  
-  <script src="js/vendor/prism.min.js?v=20260907-v6" data-manual></script>
+  <script src="js/vendor/prism.min.js?v=20260907-v7" data-manual></script>
+  <script type="module" src="js/compare.js?v=20260907-v7"></script>
+</body>
+</html>
   <script type="module" src="js/compare.js?v=20260907-v6"></script>
 </body>
 </html>

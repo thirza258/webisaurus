@@ -1,12 +1,12 @@
 {
-  "name": "Webisaurus Agent",
-  "description": "Polyglot syntax reference and multi-language code comparator covering 140 programming languages.",
+  "name": "Webisaurus Intelligence Agent",
+  "description": "Programming Language Intelligence Platform covering 140 programming languages with architectural profiles, semantic comparisons, code translation, migration assistance, and progressive learning curricula.",
   "url": "https://c.nevatal.id",
   "provider": {
     "name": "Nevatal",
     "url": "https://c.nevatal.id"
   },
-  "version": "1.0.0",
+  "version": "2.0.0",
   "protocolVersion": "0.3.0",
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
@@ -26,16 +26,68 @@
   "defaultOutputModes": [
     "text/plain"
   ],
+  "tools": [
+    {
+      "name": "search_languages",
+      "description": "Search languages by name, category, paradigm, type system, or memory model."
+    },
+    {
+      "name": "get_language",
+      "description": "Retrieve comprehensive technical profile and architectural details for a language."
+    },
+    {
+      "name": "search_concepts",
+      "description": "Search programming concepts across all syntax categories."
+    },
+    {
+      "name": "get_concept",
+      "description": "Retrieve structured concept definition, semantics, idioms, and common mistakes."
+    },
+    {
+      "name": "get_snippet",
+      "description": "Get canonical syntax snippet and technical notes for a specific language and concept."
+    },
+    {
+      "name": "compare_languages",
+      "description": "Perform semantic and syntax comparison across multiple languages for a given concept."
+    },
+    {
+      "name": "find_related_concepts",
+      "description": "Find related and dependent programming concepts."
+    },
+    {
+      "name": "find_playground",
+      "description": "Find direct link to official online playground / REPL sandbox for a language."
+    },
+    {
+      "name": "get_learning_path",
+      "description": "Retrieve progressive curriculum, mental model shift, and practice challenges for learning a new language from a known one."
+    },
+    {
+      "name": "generate_migration_plan",
+      "description": "Analyze code concepts and generate a step-by-step phased migration plan between languages."
+    }
+  ],
   "skills": [
     {
       "id": "compare-syntax",
-      "name": "Compare Language Syntax",
-      "description": "Compare how two or three programming languages express the same concept."
+      "name": "Semantic Language Comparison",
+      "description": "Compare syntax, underlying memory/execution models, canonical idioms, and common mistakes across languages."
     },
     {
       "id": "browse-syntax",
-      "name": "Browse Syntax Reference",
-      "description": "Browse syntax snippets for 140 languages and 24 concepts."
+      "name": "Browse Syntax Reference & Architectural Profiles",
+      "description": "Explore 140 languages and 24 syntax concepts with detailed type, memory, and concurrency specifications."
+    },
+    {
+      "id": "learn-language",
+      "name": "Progressive Language Learning",
+      "description": "Master a target programming language by bridging mental models from a language you already know."
+    },
+    {
+      "id": "translate-code",
+      "name": "Code Translation & Migration Planning",
+      "description": "Translate code idiomatically between languages and generate phased project migration strategies."
     }
   ],
   "authentication": {

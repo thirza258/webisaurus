@@ -107,7 +107,32 @@ This file records all significant technical, design, and structural decisions ma
 
 ---
 
-## ADR-008: PWA Standalone Support, URL Deep-Linking, Command Palette, and Developer Ergonomics
+## ADR-009: AI Language Intelligence Platform Evolution
+- **Date**: 2026-11-23
+- **Status**: Accepted
+- **Context**: The project was proposed to evolve from a static syntax explorer into an interactive programming-language intelligence platform covering semantic comparison, code translation, progressive learning curricula, project migration assistance, and agent-native structured reasoning tools, while preserving its ultra-fast, zero-backend, offline-capable static architecture and minimalist UI design rules.
+- **Decision**:
+  - **Data Model Upgrades**:
+    - Created `src/data/language-profiles.json` providing deep architectural profiles for 140 languages (`type_system`, `memory_model`, `concurrency_model`, `error_model`, `best_suited_for`, `difficulty`, `execution`, `official_docs`).
+    - Created `src/data/semantic-knowledge.json` capturing underlying paradigm models, canonical idioms, common pitfalls, cross-language mapping rules, and progressive learning curricula.
+  - **Intent-Based Search & Discovery**:
+    - Built `src/js/intent-parser.js` and added top-level intent query bar in Explorer (`index.html`) allowing natural intent searches (e.g. "How do I handle errors in Go compared with Python?") that route instantly to Explorer, Comparator, Learn, or Agent.
+  - **Learning Mode (`learn.html` + `learn.js` + `learn.css`)**:
+    - Interactive curricula bridging developer mental models from a known language to a target language.
+    - Highlights transferable knowledge vs new conceptual hurdles, provides side-by-side progressive lessons, and includes hands-on interactive coding challenges with instant validation and `localStorage` progress tracking.
+  - **Translation Workbench & Migration Assistant (`translate.html` + `translate.js` + `translate.css`)**:
+    - Live multi-language code translation with preset templates, semantic difference breakdowns, and idiomaticity ratings.
+    - Integrated Project Migration Assistant detecting architecture concepts in source code and generating phased migration steps.
+  - **Intelligence Agent Console (`agent.html` + `agent-ui.js` + `agent-engine.js` + `agent-tools.js` + `agent.css`)**:
+    - Tool-driven reasoning console supporting slash commands (`/compare`, `/translate`, `/explain`, `/learn`, `/recommend`, `/migrate`).
+    - Grounded deterministically against Webisaurus structured data with citations linking directly to Webisaurus references.
+    - Zero-backend client-side execution with optional BYOK (OpenAI, Gemini, Ollama) and full WebMCP tool registration.
+  - **PWA & Cache v7**:
+    - Bumped Service Worker cache to `webisaurus-static-v7` and storage prefix to `webisaurus_cache_v7_`, precaching all new shell assets and JSON datasets.
+- **Consequences**:
+  - Transforms Webisaurus into a comprehensive language intelligence system without sacrificing instant loading, offline capability, or zero-backend resilience.
+  - Strict compliance with Minimalist Developer UI and Dual-Theme tokens.
+
 - **Date**: 2026-09-06
 - **Status**: Accepted
 - **Context**: While Webisaurus possessed deep syntax data across 140 languages, navigation required mouse clicks, comparison URLs could not be shared with teammates, the app could not be installed as a standalone desktop utility, and developers could not test code directly in online playgrounds.

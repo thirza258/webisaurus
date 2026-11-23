@@ -1,7 +1,113 @@
 # System Context & Architecture Snapshot — Webisaurus
 
-**Last Updated**: 2026-09-07
-**Status**: MVP Implementation Complete — Cache v6 Deployed with Resilient Service Worker & Zero-Downtime Reloads
+**Last Updated**: 2026-11-23
+**Status**: AI Language Intelligence Platform Implemented — Cache v7 Deployed with Intent Search, Language Profiles, Semantic Comparator, Learn Mode, Translation Workbench & WebMCP Agent Console
+
+---
+
+## 📌 Project Overview
+- **Project Name**: Webisaurus
+- **Tagline**: Programming Language Intelligence, Semantic Comparison, Code Translation & Learning Platform
+- **Type**: 100% Client-side Static Web Application (Zero backend, zero build tool dependency)
+- **Deployment**: Nginx Alpine (`nginx:alpine`) Docker container (< 25MB RAM footprint)
+
+---
+
+## 🎯 Core Features (All Implemented ✅)
+1. **Multi-Language Code Comparator** (`compare.html` + `compare.js`):
+   - ✅ Side-by-side comparison of 2 or 3 programming languages for a selected syntax concept
+   - ✅ Concept selector dropdown with optgroup categories
+   - ✅ Language selector slots with default Python / JavaScript
+   - ✅ Add/Remove 3rd language slot (dynamic grid 2→3 columns)
+   - ✅ Slot swapping between any two slots
+   - ✅ Copy code per slot with ✓ feedback
+   - ✅ **Semantic Comparison & Tradeoffs Panel**: compares underlying memory/execution models, canonical idioms, and common pitfalls with 1-click cross-links to Learn and Translate modes
+   - ✅ Responsive: stacks to single column on mobile (< 768px)
+
+2. **Single Language Syntax Explorer** (`index.html` + `app.js`):
+   - ✅ **Intent-Based Search Bar**: parses questions into intent, languages, and concepts with 1-click action chips
+   - ✅ **Architectural Language Profile Card**: displays Type System, Memory Model, Concurrency, Error Model, Execution, Difficulty, and Best Suited For tags
+   - ✅ Concept cards grid with Prism.js syntax highlighting
+   - ✅ **Concept Semantics & Common Pitfalls**: displays canonical idioms and common mistake alerts per language and concept
+   - ✅ Copy code buttons with "Copied!" feedback
+   - ✅ Official Playground / REPL Direct Links
+
+3. **Learning Mode** (`learn.html` + `learn.js` + `learn.css`):
+   - ✅ Interactive language learning curricula (e.g. Python to Go, Python to Rust, JS to TS)
+   - ✅ Mental Model Shift matrix comparing paradigms side-by-side
+   - ✅ Transferable Skills vs New Conceptual Hurdles
+   - ✅ Progressive step-by-step lessons with split code views
+   - ✅ Interactive Practice Challenges with starter code, hint, solution reveal, correctness heuristics, and `localStorage` progress tracking
+
+4. **Code Translation & Migration Assistant** (`translate.html` + `translate.js` + `translate.css`):
+   - ✅ Multi-language code translation workbench with preset templates (Error handling, HTTP APIs, Dictionaries, Classes, Concurrency)
+   - ✅ Semantic difference explanations and idiomaticity ratings (Syntax, Semantics, Idioms)
+   - ✅ Project-level Migration Assistant: detects architecture concepts in source code and generates phased migration plans
+
+5. **AI Language Intelligence Agent** (`agent.html` + `agent-ui.js` + `agent-engine.js` + `agent-tools.js`):
+   - ✅ Grounded tool-driven reasoning console supporting slash commands (`/compare`, `/translate`, `/explain`, `/learn`, `/recommend`, `/migrate`)
+   - ✅ Fact grounding model distinguishing `[FACT]` (Webisaurus data), `[EVIDENCE]` (Retrieved profiles), and `[ANALYSIS]` (Synthesis)
+   - ✅ Direct deep-link citations back to Webisaurus references
+   - ✅ 100% offline zero-backend deterministic engine + optional BYOK LLM settings (OpenAI, Gemini, Ollama)
+   - ✅ WebMCP tool auto-registration (`navigator.modelContext` / `document.modelContext`)
+
+6. **Fast Client-Side Search & Filter**:
+   - ✅ Instant language name filtering in sidebar (#search-input)
+   - ✅ Sidebar Paradigm Filter Badges (Systems, Web, Enterprise, Functional, Data, Compiled, Dynamic, Static)
+
+7. **Dark & Light Theme**:
+   - ✅ CSS Custom Property tokens for all colors
+   - ✅ localStorage persistence (`webisaurus-theme`)
+   - ✅ System prefers-color-scheme fallback
+   - ✅ Prism.js syntax tokens styled for both themes
+
+8. **High-Speed Caching & State Persistence**:
+   - ✅ Two-tier data caching: in-memory Map + `localStorage` with Stale-While-Revalidate (SWR) for 0ms initial render
+   - ✅ Automatic quota management with safe snippet cache eviction
+   - ✅ Service Worker (`src/sw.js`, Cache v7) with Cache API for static assets and offline availability
+   - ✅ State persistence across page refreshes
+
+9. **Command Palette (`Ctrl+K` / `Cmd+K` / `/`)**:
+   - ✅ Global keyboard-accessible modal switcher (`src/js/command-palette.js`)
+   - ✅ Instant fuzzy search across all 140 languages, 24 concepts, and quick navigation across Explorer, Comparator, Learn, Translate, and Agent
+
+10. **PWA Standalone & Offline Installation**:
+    - ✅ Web App Manifest (`src/manifest.json`) with vector/PNG icons
+    - ✅ Standalone window capability, installable on desktop and mobile
+    - ✅ 100% functional in air-gapped environments via Service Worker Cache API
+
+---
+
+## 🎨 UI/UX & Design Directives (Enforced)
+- **Anti-Overdecoration Policy**: Minimalist, utilitarian, high-contrast, distraction-free developer tool UI.
+- **Theme Support**: First-class **True Black Dark Theme** (neutral OLED black, zero blue tint) and **Pure White Light Theme** with adaptive Prism.js syntax coloring.
+- **Typography**: Monospace (`JetBrains Mono`, `Fira Code`, `Consolas`) for code, system sans-serif for UI.
+
+---
+
+## 🏗️ Technical Stack (Implemented)
+- **Markup**: Semantic HTML5 (`src/index.html`, `src/compare.html`, `src/learn.html`, `src/translate.html`, `src/agent.html`)
+- **Styles**: Vanilla CSS (`src/css/main.css`, `src/css/compare.css`, `src/css/learn.css`, `src/css/translate.css`, `src/css/agent.css`, `src/css/syntax-theme.css`)
+- **Logic**: Vanilla ES6+ Modules (`app.js`, `compare.js`, `learn.js`, `translate.js`, `agent-ui.js`, `agent-engine.js`, `agent-tools.js`, `intent-parser.js`, `data-loader.js`, `theme.js`)
+- **Caching & Offline**: Service Worker (`src/sw.js`) + `localStorage` SWR engine
+- **Highlighter**: Prism.js 1.29.0 locally bundled (`src/js/vendor/prism.min.js`)
+- **Server**: Nginx Alpine (`Dockerfile`, `nginx.conf`, `docker-compose.yml`)
+
+---
+
+## 📊 Data Model & Content (140 Languages / 3,360 Snippets / Rich Architectural Profiles)
+- `src/data/registry.json`: 140 programming languages indexed across 9 categories.
+- `src/data/language-profiles.json`: 140 architectural profiles detailing type system, memory model, concurrency, error model, execution, difficulty, and best suited for.
+- `src/data/concepts.json`: 7 structured categories, 24 comprehensive syntax concepts.
+- `src/data/semantic-knowledge.json`: Paradigm mechanisms, canonical idioms, common pitfalls, progressive curricula, and migration transformation catalogs.
+- `src/data/snippets/`: 140 language snippet JSON files × 24 concepts = 3,360 idiomatic snippets and technical explanations.
+
+---
+
+## 🗺️ Roadmap & Milestones
+- [x] **Milestone 0-7**: Foundation, full 140-language dataset, 24 syntax concepts, PWA, URL deep linking, Command Palette.
+- [x] **Milestone 8**: AI Language Intelligence Platform — Intent-Based Search, Language Profiles, Semantic Comparison Panel, Learning Mode (`learn.html`), Code Translation Workbench & Migration Assistant (`translate.html`), and Grounded Intelligence Agent Console with WebMCP Tool Architecture (`agent.html`).
+
 
 ---
 

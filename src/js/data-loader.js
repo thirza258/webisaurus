@@ -1,10 +1,12 @@
 const cache = {
     registry: null,
     concepts: null,
+    profiles: null,
+    semantic: null,
     snippets: new Map()
 };
 
-const STORAGE_PREFIX = 'webisaurus_cache_v5_';
+const STORAGE_PREFIX = 'webisaurus_cache_v7_';
 
 // Purge any stale caches from older versions immediately
 function cleanupOldStorage() {
@@ -117,6 +119,68 @@ export async function loadConcepts() {
     } catch (error) {
         console.warn('Failed to load concepts:', error);
         return [];
+    }
+}
+
+export async function loadLanguageProfiles() {
+    if (cache.profiles) return cache.profiles;
+    
+    const cached = getStorage('profiles');
+    if (cached) {
+        cache.profiles = cached;
+        fetch('data/language-profiles.json')
+            .then(res => res.ok ? res.json() : null)
+            .then(fresh => {
+                if (fresh) {
+                    cache.profiles = fresh;
+                    setStorage('profiles', fresh);
+                }
+            })
+            .catch(() => {});
+        return cached;
+    }
+    
+    try {
+        const response = await fetch('data/language-profiles.json');
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        cache.profiles = data;
+        setStorage('profiles', data);
+        return data;
+    } catch (error) {
+        console.warn('Failed to load language profiles:', error);
+        return {};
+    }
+}
+
+export async function loadSemanticKnowledge() {
+    if (cache.semantic) return cache.semantic;
+    
+    const cached = getStorage('semantic');
+    if (cached) {
+        cache.semantic = cached;
+        fetch('data/semantic-knowledge.json')
+            .then(res => res.ok ? res.json() : null)
+            .then(fresh => {
+                if (fresh) {
+                    cache.semantic = fresh;
+                    setStorage('semantic', fresh);
+                }
+            })
+            .catch(() => {});
+        return cached;
+    }
+    
+    try {
+        const response = await fetch('data/semantic-knowledge.json');
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        cache.semantic = data;
+        setStorage('semantic', data);
+        return data;
+    } catch (error) {
+        console.warn('Failed to load semantic knowledge:', error);
+        return { concepts: {}, learning_paths: {}, migration_catalog: {} };
     }
 }
 

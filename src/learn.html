@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webisaurus — Learn Programming Languages</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3592604467898331" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/main.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/syntax-theme.css?v=20260907-v7">
+  <link rel="stylesheet" href="css/learn.css?v=20260907-v7">
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-container">
+      <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
+      <nav class="navbar-nav">
+        <a href="index.html" class="nav-link">Explorer</a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="learn.html" class="nav-link active">Learn</a>
+        <a href="translate.html" class="nav-link">Translate</a>
+        <a href="agent.html" class="nav-link">Agent</a>
+      </nav>
+      <div class="navbar-actions">
+        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
+          <span>🔍</span>
+          <span>Search...</span>
+          <kbd class="palette-kbd">Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+          <span class="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="learn-layout">
+      <!-- Selector Header -->
+      <div class="learn-header-bar">
+        <div class="learn-selectors">
+          <div class="learn-select-group">
+            <label for="from-lang-select">I already know:</label>
+            <select id="from-lang-select" class="learn-select">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+              <option value="c">C</option>
+              <option value="typescript">TypeScript</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+            </select>
+          </div>
+          <span class="learn-arrow">→</span>
+          <div class="learn-select-group">
+            <label for="to-lang-select">I want to learn:</label>
+            <select id="to-lang-select" class="learn-select">
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="zig">Zig</option>
+              <option value="kotlin">Kotlin</option>
+              <option value="swift">Swift</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+        </div>
+        <div class="learn-progress-box">
+          <span class="progress-pill" id="progress-summary">📊 0 completed</span>
+          <button id="share-learn-btn" class="action-btn" title="Copy link to this learning curriculum">🔗 Share Path</button>
+        </div>
+      </div>
+
+      <!-- Path Title Header -->
+      <div class="content-header" style="margin-bottom: 20px;">
+        <h1 id="path-title">Learn Go for Python Developers</h1>
+        <p id="path-subtitle" style="color: var(--text-secondary); margin-top: 4px; font-size: 0.95rem;">
+          From dynamic scripting to compiled, cloud-native concurrent systems
+        </p>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="learn-tabs">
+        <button class="learn-tab-btn active" data-tab="overview">Mental Model & Shifts</button>
+        <button class="learn-tab-btn" data-tab="lessons">Progressive Lessons</button>
+        <button class="learn-tab-btn" data-tab="practice">Interactive Practice</button>
+      </div>
+
+      <!-- Tab 1: Mental Model Overview -->
+      <div id="tab-overview" class="learn-tab-content">
+        <div class="mental-grid" id="mental-grid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="skills-columns">
+          <div class="skills-card">
+            <h3>✓ Transferable Knowledge (What You Know)</h3>
+            <ul class="skills-list" id="transferable-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+          <div class="skills-card">
+            <h3>⚠ New Conceptual Hurdles (What to Learn)</h3>
+            <ul class="skills-list" id="hurdles-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Progressive Lessons -->
+      <div id="tab-lessons" class="learn-tab-content" style="display: none;">
+        <div class="lesson-container">
+          <div class="lesson-sidebar" id="lesson-sidebar">
+            <!-- Nav buttons populated by JS -->
+          </div>
+          <div class="lesson-content" id="lesson-content">
+            <h2 class="lesson-title" id="lesson-title">Select a lesson</h2>
+            <p class="lesson-summary" id="lesson-summary"></p>
+            <div class="lesson-code-split">
+              <div class="code-pane">
+                <div class="code-pane-header" id="pane-header-source">Python</div>
+                <pre class="code-block"><code id="code-source"></code></pre>
+              </div>
+              <div class="code-pane">
+                <div class="code-pane-header" id="pane-header-target">Go</div>
+                <pre class="code-block"><code id="code-target"></code></pre>
+              </div>
+            </div>
+            <div class="lesson-explanation" id="lesson-explanation"></div>
+            <div class="lesson-actions">
+              <button id="mark-understood-btn" class="btn btn-secondary">✓ Mark Understood</button>
+              <button id="next-lesson-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Next Lesson →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Interactive Practice -->
+      <div id="tab-practice" class="learn-tab-content" style="display: none;">
+        <div class="practice-container">
+          <div class="practice-header">
+            <h2 id="practice-title" style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 6px;">Hands-on Challenge</h2>
+            <p class="practice-instruction" id="practice-instruction">Loading challenge...</p>
+          </div>
+          <div class="practice-editor-box">
+            <textarea id="practice-editor" class="practice-textarea" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <div class="practice-toolbar">
+            <div style="display: flex; gap: 8px;">
+              <button id="practice-verify-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Check Solution</button>
+              <button id="practice-hint-btn" class="action-btn">💡 Hint</button>
+              <button id="practice-solution-btn" class="action-btn">👁 Reveal Solution</button>
+            </div>
+            <button id="practice-reset-btn" class="action-btn">↺ Reset</button>
+          </div>
+          <div id="practice-feedback" class="practice-feedback"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p style="font-size: 0.85rem; margin-top: 8px;">
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+    </p>
+  </footer>
+
+  <script src="js/vendor/prism.min.js?v=20260907-v7" data-manual></script>
+  <script type="module" src="js/learn.js?v=20260907-v7"></script>
+</body>
+</html>

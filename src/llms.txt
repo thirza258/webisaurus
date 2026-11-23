@@ -1,11 +1,12 @@
-# Webisaurus
+# Webisaurus AI Language Intelligence Platform
 
-> Polyglot syntax reference and multi-language code comparator covering 140 programming languages.
+> Programming language knowledge, semantic comparison, code translation, migration assistance, and learning platform covering 140 programming languages.
 
-## Endpoints
-- Homepage: https://c.nevatal.id/
-- API: https://c.nevatal.id/sitemap.xml
-- API Catalog: https://c.nevatal.id/.well-known/api-catalog
+## Endpoints & Modes
+- Explorer: https://c.nevatal.id/ (Architectural profiles & 24 core syntax concepts)
+- Comparator: https://c.nevatal.id/compare.html (Semantic model & syntax comparison across 2-3 languages)
+- Learning Mode: https://c.nevatal.id/learn.html (Progressive curricula, mental model shifts, and practice challenges)
+- Translation Workbench: https://c.nevatal.id/translate.html (Code translation & phased migration assistant)
+- Intelligence Agent: https://c.nevatal.id/agent.html (Grounded reasoning agent with WebMCP tool execution)
 - Agent Card: https://c.nevatal.id/.well-known/agent-card.json
-- AI Catalog: https://c.nevatal.id/.well-known/ai-catalog.json
-- Authentication Guide: https://c.nevatal.id/auth.md
+- Sitemap: https://c.nevatal.id/sitemap.xml

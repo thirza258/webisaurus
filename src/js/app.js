@@ -1,21 +1,65 @@
 import { initTheme } from './theme.js';
-import { loadRegistry, loadConcepts, loadSnippets, getPrismLanguage, preloadSnippets, registerServiceWorker } from './data-loader.js';
+import { loadRegistry, loadConcepts, loadSnippets, loadLanguageProfiles, loadSemanticKnowledge, getPrismLanguage, preloadSnippets, registerServiceWorker } from './data-loader.js';
 import { initCommandPalette } from './command-palette.js';
 import { getPlaygroundInfo } from './playground.js';
+import { parseIntent } from './intent-parser.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     registerServiceWorker();
     
-    const [registry, concepts] = await Promise.all([
+    const [registry, concepts, profiles, semanticData] = await Promise.all([
         loadRegistry(),
-        loadConcepts()
+        loadConcepts(),
+        loadLanguageProfiles(),
+        loadSemanticKnowledge()
     ]);
 
     const languageList = document.querySelector('#language-list');
     const languageCountEl = document.querySelector('#language-count');
     let currentSelectedLangId = null;
     let activeCategoryFilter = 'all';
+
+    // 1. Setup Intent-Based Search (PRD Section 8.1)
+    const intentInput = document.querySelector('#intent-search-input');
+    const intentSuggestions = document.querySelector('#intent-suggestions');
+
+    if (intentInput && intentSuggestions) {
+        intentInput.addEventListener('input', () => {
+            const val = intentInput.value.trim();
+            if (val.length < 3) {
+                intentSuggestions.style.display = 'none';
+                intentSuggestions.innerHTML = '';
+                return;
+            }
+
+            const intent = parseIntent(val);
+            if (intent && intent.actions && intent.actions.length > 0) {
+                intentSuggestions.style.display = 'flex';
+                intentSuggestions.innerHTML = '';
+                intent.actions.forEach(act => {
+                    const chip = document.createElement('a');
+                    chip.className = 'intent-suggestion-chip';
+                    chip.href = act.url;
+                    chip.innerHTML = `<span>${act.icon}</span> <span>${act.label}</span>`;
+                    intentSuggestions.appendChild(chip);
+                });
+            } else {
+                intentSuggestions.style.display = 'none';
+            }
+        });
+
+        intentInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const firstChip = intentSuggestions.querySelector('.intent-suggestion-chip');
+                if (firstChip) {
+                    window.location.href = firstChip.href;
+                } else if (intentInput.value.trim()) {
+                    window.location.href = `agent.html?prompt=${encodeURIComponent(intentInput.value.trim())}`;
+                }
+            }
+        });
+    }
 
     if (registry && languageList) {
         // Group languages by category
@@ -76,7 +120,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const nameEl = document.querySelector('#current-language-name');
             if (nameEl) nameEl.textContent = lang.name;
 
-            // Update meta badges + Playground / REPL link (Feature 8)
+            // Update meta badges + Playground / REPL link
             const metaEl = document.querySelector('#language-meta');
             if (metaEl) {
                 metaEl.innerHTML = '';
@@ -102,7 +146,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     });
                 }
 
-                // Official Playground / REPL Direct Link (Feature 8)
+                // Official Playground / REPL Direct Link
                 const playground = getPlaygroundInfo(lang.id, lang);
                 if (playground && playground.url) {
                     const playLink = document.createElement('a');
@@ -114,6 +158,43 @@ document.addEventListener('DOMContentLoaded', async () => {
                     playLink.innerHTML = `▶ ${playground.name} ↗`;
                     metaEl.appendChild(playLink);
                 }
+            }
+
+            // Render Rich Language Profile Card (PRD Section 8.3)
+            const profileCard = document.querySelector('#language-profile-card');
+            const profile = profiles[langId] || {};
+            if (profileCard) {
+                profileCard.style.display = '';
+                profileCard.innerHTML = `
+                    <div class="profile-specs-grid">
+                        <div class="profile-spec-item">
+                            <span class="profile-spec-label">Type System</span>
+                            <span class="profile-spec-value">${profile.type_system?.typing || 'Static'} (${profile.type_system?.strength || 'Strong'})</span>
+                        </div>
+                        <div class="profile-spec-item">
+                            <span class="profile-spec-label">Memory Model</span>
+                            <span class="profile-spec-value">${profile.memory_model?.gc ? 'Garbage Collected' : (profile.memory_model?.ownership ? 'Ownership / Borrowing' : 'Manual / Stack')}</span>
+                        </div>
+                        <div class="profile-spec-item">
+                            <span class="profile-spec-label">Execution & Difficulty</span>
+                            <span class="profile-spec-value">${profile.execution || 'Compiled'} • ${profile.difficulty || 'Intermediate'}</span>
+                        </div>
+                        <div class="profile-spec-item">
+                            <span class="profile-spec-label">Error Model</span>
+                            <span class="profile-spec-value">${profile.error_model?.result_type ? 'Result<T, E>' : (profile.error_model?.error_values ? 'Error Values' : 'Exceptions')}</span>
+                        </div>
+                    </div>
+                    <div class="profile-desc-row">
+                        <p>${profile.type_system?.details || ''}</p>
+                        ${profile.best_suited_for && profile.best_suited_for.length ? `
+                            <div class="profile-suited-tags">
+                                <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);align-self:center;">Best Suited:</span>
+                                ${profile.best_suited_for.map(t => `<span class="profile-tag">${t}</span>`).join('')}
+                                ${profile.official_docs ? `<a href="${profile.official_docs}" target="_blank" rel="noopener noreferrer" class="profile-tag" style="text-decoration:underline;color:var(--accent);">Docs ↗</a>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
             }
 
             // Load snippets
@@ -212,6 +293,41 @@ document.addEventListener('DOMContentLoaded', async () => {
                         article.appendChild(pre);
                         article.appendChild(notesEl);
 
+                        // Check for Idioms & Common Mistakes (PRD Section 10 & 32)
+                        const semConcept = semanticData.concepts?.[concept.concept_id];
+                        if (semConcept) {
+                            const idioms = semConcept.idioms?.[langId];
+                            const mistake = semConcept.common_mistakes?.[langId];
+
+                            if ((idioms && idioms.length) || mistake) {
+                                const semPanel = document.createElement('div');
+                                semPanel.className = 'concept-semantics-panel';
+                                let semHtml = '';
+
+                                if (idioms && idioms.length) {
+                                    semHtml += `
+                                        <div class="concept-semantics-title">Canonical Idioms</div>
+                                        <ul class="concept-idioms-list">
+                                            ${idioms.map(i => `<li>${i}</li>`).join('')}
+                                        </ul>
+                                    `;
+                                }
+
+                                if (mistake) {
+                                    semHtml += `
+                                        <div class="concept-mistake-alert">
+                                            <strong>⚠ Common Mistake:</strong> ${mistake.mistake}<br>
+                                            <span style="color:var(--text-muted);font-size:0.78rem;">Why: ${mistake.why}</span><br>
+                                            <span style="color:var(--accent);font-weight:500;">Preferred:</span> ${mistake.preferred}
+                                        </div>
+                                    `;
+                                }
+
+                                semPanel.innerHTML = semHtml;
+                                article.appendChild(semPanel);
+                            }
+                        }
+
                         conceptsGrid.appendChild(article);
 
                         if (window.Prism && snippet) {
@@ -254,7 +370,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
 
-        // P4: Sidebar Filtering by Paradigm & Text Query
+        // Sidebar Filtering by Paradigm & Text Query
         function applySidebarFilter() {
             const searchInput = document.querySelector('#sidebar-search');
             const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
@@ -315,7 +431,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             sidebarSearch.addEventListener('input', applySidebarFilter);
         }
 
-        // P1: Share button for Explorer
+        // Share button for Explorer
         const shareBtn = document.querySelector('#share-view-btn');
         if (shareBtn) {
             shareBtn.addEventListener('click', async () => {
@@ -345,7 +461,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
 
-        // Determine initial language: URL query param (P1) -> localStorage -> default python
+        // Determine initial language
         const urlParams = new URLSearchParams(window.location.search);
         const urlLangId = urlParams.get('lang');
         const savedLangId = localStorage.getItem('webisaurus_last_selected_lang');

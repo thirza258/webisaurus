@@ -1,0 +1,6484 @@
+{
+  "python": {
+    "id": "python",
+    "name": "Python",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "3.12+",
+    "file_extension": ".py",
+    "versions": [
+      "3.10",
+      "3.11",
+      "3.12+",
+      "3.13"
+    ],
+    "difficulty": "Beginner",
+    "execution": "Interpreted (CPython Bytecode / JIT in 3.13+)",
+    "official_docs": "https://docs.python.org/3/",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Duck typing, optional gradual type hints (PEP 484), runtime type introspection."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Reference counting combined with a cyclic garbage collector. Global Interpreter Lock (GIL)."
+    },
+    "concurrency_model": [
+      "asyncio (Event Loop)",
+      "multiprocessing",
+      "threading (GIL-bound in CPython)",
+      "concurrent.futures"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception handling via try / except / else / finally blocks with stack trace unwinding."
+    },
+    "best_suited_for": [
+      "Data science, AI & Machine Learning",
+      "Rapid prototyping & automation scripting",
+      "Web backends (FastAPI, Django)",
+      "Scientific computing"
+    ]
+  },
+  "javascript": {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "JIT Compiled"
+    ],
+    "version": "ES2024",
+    "file_extension": ".js",
+    "versions": [
+      "ES2022",
+      "ES2023",
+      "ES2024"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "JIT Compiled (V8, JavaScriptCore)",
+    "official_docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Weak (Coercive)",
+      "inference": false,
+      "details": "Dynamic typing with implicit type coercion, prototype-based object inheritance."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Automated generational garbage collection (mark-and-sweep)."
+    },
+    "concurrency_model": [
+      "Single-threaded Event Loop",
+      "Microtasks & Macrotasks",
+      "Promises & Async/Await",
+      "Web Workers"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "try / catch / finally statements with Error objects."
+    },
+    "best_suited_for": [
+      "Browser client applications",
+      "Serverless functions & edge computing",
+      "Node.js API servers",
+      "Interactive UI components"
+    ]
+  },
+  "go": {
+    "id": "go",
+    "name": "Go",
+    "category": "Systems",
+    "paradigm": [
+      "Concurrent",
+      "Static",
+      "Compiled"
+    ],
+    "version": "1.22+",
+    "file_extension": ".go",
+    "versions": [
+      "1.21",
+      "1.22+",
+      "1.23"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled (Native)",
+    "official_docs": "https://go.dev/doc/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Structural typing via implicit interfaces, type parameters (generics), short variable declaration (':=')."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Concurrent tricolor mark-sweep garbage collector, low latency (<1ms pause), stack-to-heap escape analysis."
+    },
+    "concurrency_model": [
+      "Goroutines (M:N user-space threads)",
+      "Channels (CSP model)",
+      "sync.WaitGroup & Mutex",
+      "select statement"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": true,
+      "details": "Errors are ordinary values implementing 'error' interface, explicitly returned as '(val, err)'."
+    },
+    "best_suited_for": [
+      "Cloud-native microservices",
+      "Distributed systems (Kubernetes, Docker)",
+      "Network proxies & high-concurrency APIs",
+      "DevOps and CLI tooling"
+    ]
+  },
+  "rust": {
+    "id": "rust",
+    "name": "Rust",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "1.77+",
+    "file_extension": ".rs",
+    "versions": [
+      "2021",
+      "2024",
+      "1.77+"
+    ],
+    "difficulty": "Advanced",
+    "execution": "Compiled (Native via LLVM)",
+    "official_docs": "https://doc.rust-lang.org/book/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Affine type system, algebraic data types (enum), trait-based polymorphism, zero-cost abstractions."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": true,
+      "borrowing": true,
+      "manual": false,
+      "details": "Compile-time ownership and borrow checker; no garbage collector or runtime overhead."
+    },
+    "concurrency_model": [
+      "Fearless Concurrency",
+      "OS Threads",
+      "Async/Await (Tokio/async-std)",
+      "Channels (mpsc/crossbeam)",
+      "Send/Sync compile-time safety"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": true,
+      "details": "Recoverable errors use Result<T, E> and Option<T> with '?' operator; unrecoverable bugs cause panics."
+    },
+    "best_suited_for": [
+      "Systems programming",
+      "High-throughput network infrastructure",
+      "Embedded & WebAssembly",
+      "Performance-critical game/crypto engines"
+    ]
+  },
+  "cpp": {
+    "id": "cpp",
+    "name": "C++",
+    "category": "Systems",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Compiled"
+    ],
+    "version": "C++23",
+    "file_extension": ".cpp",
+    "versions": [
+      "C++17",
+      "C++20",
+      "C++23"
+    ],
+    "difficulty": "Advanced",
+    "execution": "Compiled (Native)",
+    "official_docs": "https://en.cppreference.com/w/cpp",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong (with cast escapes)",
+      "inference": true,
+      "details": "Template metaprogramming, concepts (C++20), RAII, static type checking, auto keyword."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": true,
+      "borrowing": false,
+      "manual": true,
+      "details": "Deterministic RAII (Resource Acquisition Is Initialization), smart pointers (unique_ptr, shared_ptr), optional manual malloc/free."
+    },
+    "concurrency_model": [
+      "std::thread",
+      "std::async & std::future",
+      "Atomics & memory barriers",
+      "C++20 Coroutines"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "try / catch exceptions, std::expected (C++23), std::optional, error codes."
+    },
+    "best_suited_for": [
+      "AAA Game engines (Unreal Engine)",
+      "High-frequency trading systems",
+      "Operating systems & compilers",
+      "Computer vision & graphics (DirectX/Vulkan)"
+    ]
+  },
+  "java": {
+    "id": "java",
+    "name": "Java",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "JVM"
+    ],
+    "version": "21 LTS",
+    "file_extension": ".java",
+    "versions": [
+      "17 LTS",
+      "21 LTS",
+      "22+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled to JVM Bytecode (HotSpot JIT)",
+    "official_docs": "https://docs.oracle.com/en/java/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Nominal typing, class-based OOP, generics with type erasure, pattern matching (Java 21), records."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Generational JVM Garbage Collectors (G1, ZGC, Shenandoah) with sub-millisecond pauses."
+    },
+    "concurrency_model": [
+      "Virtual Threads (Project Loom)",
+      "OS Threads (Thread pool / ExecutorService)",
+      "synchronized keyword & java.util.concurrent",
+      "Structured Concurrency"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Checked and unchecked exceptions with try / catch / finally / try-with-resources."
+    },
+    "best_suited_for": [
+      "Enterprise backend systems (Spring Boot)",
+      "Big data pipelines (Apache Kafka, Spark)",
+      "Android application legacy cores",
+      "Fintech core transaction platforms"
+    ]
+  },
+  "c": {
+    "id": "c",
+    "name": "C",
+    "category": "Systems",
+    "paradigm": [
+      "Procedural",
+      "Static",
+      "Compiled"
+    ],
+    "version": "C23",
+    "file_extension": ".c",
+    "versions": [
+      "C99",
+      "C11",
+      "C23"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled (Native)",
+    "official_docs": "https://en.cppreference.com/w/c",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Weak",
+      "inference": false,
+      "details": "Procedural static typing with raw pointer arithmetic and void* casting."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Manual memory allocation (malloc, calloc, realloc, free) on heap and stack."
+    },
+    "concurrency_model": [
+      "POSIX Threads (pthreads)",
+      "C11 threads (threads.h)",
+      "Atomic operations (stdatomic.h)"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Return integer status codes (0 for success, negative/non-zero for error), errno global."
+    },
+    "best_suited_for": [
+      "Operating system kernels (Linux, BSD)",
+      "Embedded microcontrollers & RTOS",
+      "Device drivers",
+      "Language runtimes and base libraries"
+    ]
+  },
+  "zig": {
+    "id": "zig",
+    "name": "Zig",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "0.13+",
+    "file_extension": ".zig",
+    "versions": [
+      "0.11",
+      "0.12",
+      "0.13+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled (Native via LLVM)",
+    "official_docs": "https://ziglang.org/documentation/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "No hidden control flow, compile-time code execution (comptime), no operator overloading."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Explicit allocators (no hidden global allocator), defer & errdefer for leak-free cleanup."
+    },
+    "concurrency_model": [
+      "Async I/O (evented)",
+      "OS Threads (std.Thread)",
+      "Atomic primitives"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": true,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error sets as values ('!T'), try keyword for propagation, catch expression."
+    },
+    "best_suited_for": [
+      "Modern systems programming without C baggage",
+      "C/C++ drop-in cross-compiler (zig cc)",
+      "High performance tools (Bun runtime, Ghostty terminal)",
+      "Game development and embedded"
+    ]
+  },
+  "d": {
+    "id": "d",
+    "name": "D",
+    "category": "Systems",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Compiled"
+    ],
+    "version": "2.108+",
+    "file_extension": ".d",
+    "versions": [
+      "2.108+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=D%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Multi-paradigm, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Multi-paradigm",
+      "Static"
+    ]
+  },
+  "nim": {
+    "id": "nim",
+    "name": "Nim",
+    "category": "Systems",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Compiled"
+    ],
+    "version": "2.0+",
+    "file_extension": ".nim",
+    "versions": [
+      "2.0+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Nim%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Multi-paradigm, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Multi-paradigm",
+      "Static"
+    ]
+  },
+  "odin": {
+    "id": "odin",
+    "name": "Odin",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "dev-2024",
+    "file_extension": ".odin",
+    "versions": [
+      "dev-2024"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Odin%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Systems, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Static"
+    ]
+  },
+  "vlang": {
+    "id": "vlang",
+    "name": "V",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "0.4+",
+    "file_extension": ".v",
+    "versions": [
+      "0.4+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=V%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Systems, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Static"
+    ]
+  },
+  "carbon": {
+    "id": "carbon",
+    "name": "Carbon",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Experimental",
+    "file_extension": ".carbon",
+    "versions": [
+      "Experimental"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Carbon%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Systems, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Static"
+    ]
+  },
+  "hare": {
+    "id": "hare",
+    "name": "Hare",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Development",
+    "file_extension": ".ha",
+    "versions": [
+      "Development"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Hare%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Systems, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Static"
+    ]
+  },
+  "mojo": {
+    "id": "mojo",
+    "name": "Mojo",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Dynamic",
+      "Compiled"
+    ],
+    "version": "24.5+",
+    "file_extension": ".mojo",
+    "versions": [
+      "24.5+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Mojo%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Systems, Dynamic, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Dynamic"
+    ]
+  },
+  "pony": {
+    "id": "pony",
+    "name": "Pony",
+    "category": "Systems",
+    "paradigm": [
+      "Actor-model",
+      "Static",
+      "Compiled"
+    ],
+    "version": "0.58+",
+    "file_extension": ".pony",
+    "versions": [
+      "0.58+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Pony%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Actor-model, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Actor-model",
+      "Static"
+    ]
+  },
+  "chapel": {
+    "id": "chapel",
+    "name": "Chapel",
+    "category": "Systems",
+    "paradigm": [
+      "Parallel",
+      "Static",
+      "Compiled"
+    ],
+    "version": "1.33+",
+    "file_extension": ".chpl",
+    "versions": [
+      "1.33+"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Chapel%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Parallel, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Parallel",
+      "Static"
+    ]
+  },
+  "ada": {
+    "id": "ada",
+    "name": "Ada",
+    "category": "Systems",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Ada 2022",
+    "file_extension": ".adb",
+    "versions": [
+      "Ada 2022"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Ada%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Multi-paradigm, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Multi-paradigm",
+      "Static"
+    ]
+  },
+  "spark": {
+    "id": "spark",
+    "name": "SPARK",
+    "category": "Systems",
+    "paradigm": [
+      "Formal Methods",
+      "Static",
+      "Compiled"
+    ],
+    "version": "SPARK 2014",
+    "file_extension": ".adb",
+    "versions": [
+      "SPARK 2014"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=SPARK%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Formal Methods, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Formal Methods",
+      "Static"
+    ]
+  },
+  "modula2": {
+    "id": "modula2",
+    "name": "Modula-2",
+    "category": "Systems",
+    "paradigm": [
+      "Procedural",
+      "Static",
+      "Compiled"
+    ],
+    "version": "ISO 10514",
+    "file_extension": ".mod",
+    "versions": [
+      "ISO 10514"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Modula-2%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Procedural, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Procedural",
+      "Static"
+    ]
+  },
+  "modula3": {
+    "id": "modula3",
+    "name": "Modula-3",
+    "category": "Systems",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "Compiled"
+    ],
+    "version": "CM3",
+    "file_extension": ".m3",
+    "versions": [
+      "CM3"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Modula-3%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "oberon": {
+    "id": "oberon",
+    "name": "Oberon",
+    "category": "Systems",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Oberon-2",
+    "file_extension": ".ob",
+    "versions": [
+      "Oberon-2"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Oberon%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "assembly": {
+    "id": "assembly",
+    "name": "Assembly",
+    "category": "Systems",
+    "paradigm": [
+      "Low-level",
+      "Imperative",
+      "Assembled"
+    ],
+    "version": "x86-64",
+    "file_extension": ".asm",
+    "versions": [
+      "x86-64"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Assembly%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Low-level, Imperative, Assembled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Low-level",
+      "Imperative"
+    ]
+  },
+  "forth": {
+    "id": "forth",
+    "name": "Forth",
+    "category": "Systems",
+    "paradigm": [
+      "Stack-based",
+      "Concatenative",
+      "Interpreted"
+    ],
+    "version": "Forth 2012",
+    "file_extension": ".fs",
+    "versions": [
+      "Forth 2012"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Forth%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Stack-based, Concatenative, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Stack-based",
+      "Concatenative"
+    ]
+  },
+  "postscript": {
+    "id": "postscript",
+    "name": "PostScript",
+    "category": "Systems",
+    "paradigm": [
+      "Stack-based",
+      "Concatenative",
+      "Interpreted"
+    ],
+    "version": "Level 3",
+    "file_extension": ".ps",
+    "versions": [
+      "Level 3"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=PostScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Stack-based, Concatenative, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Stack-based",
+      "Concatenative"
+    ]
+  },
+  "bliss": {
+    "id": "bliss",
+    "name": "BLISS",
+    "category": "Systems",
+    "paradigm": [
+      "Systems",
+      "Expression-based",
+      "Compiled"
+    ],
+    "version": "BLISS-36",
+    "file_extension": ".bli",
+    "versions": [
+      "BLISS-36"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=BLISS%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Systems, Expression-based, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Systems",
+      "Expression-based"
+    ]
+  },
+  "bcpl": {
+    "id": "bcpl",
+    "name": "BCPL",
+    "category": "Systems",
+    "paradigm": [
+      "Procedural",
+      "Compiled"
+    ],
+    "version": "BCPL",
+    "file_extension": ".bcpl",
+    "versions": [
+      "BCPL"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=BCPL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Procedural",
+      "Compiled"
+    ]
+  },
+  "b_lang": {
+    "id": "b_lang",
+    "name": "B",
+    "category": "Systems",
+    "paradigm": [
+      "Procedural",
+      "Compiled"
+    ],
+    "version": "B",
+    "file_extension": ".b",
+    "versions": [
+      "B"
+    ],
+    "difficulty": "Intermediate-Advanced",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=B%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Threads & Locks"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": false,
+      "error_values": true,
+      "panic_recover": false,
+      "details": "Error codes and status return values."
+    },
+    "best_suited_for": [
+      "Systems applications",
+      "Procedural",
+      "Compiled"
+    ]
+  },
+  "typescript": {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Transpiled"
+    ],
+    "version": "5.4+",
+    "file_extension": ".ts",
+    "versions": [
+      "5.0",
+      "5.3",
+      "5.4+",
+      "5.5"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Transpiled to JavaScript (V8 / JavaScriptCore / SpiderMonkey)",
+    "official_docs": "https://www.typescriptlang.org/docs/",
+    "type_system": {
+      "typing": "Static (Compile-time)",
+      "strength": "Structural",
+      "inference": true,
+      "details": "Rich structural typing, union/intersection types, mapped types, template literal types, erased at runtime."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed by host JavaScript engine (V8 generational GC, scavenge/mark-sweep-compact)."
+    },
+    "concurrency_model": [
+      "Single-threaded Event Loop",
+      "Promises & Async/Await",
+      "Web Workers / Node.js worker_threads"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "try / catch / finally; popular idioms use Result/Either union types ({ ok: true, data } | { ok: false, error })."
+    },
+    "best_suited_for": [
+      "Modern full-stack web applications",
+      "Large-scale enterprise frontend codebases",
+      "Node.js/Deno/Bun backend microservices",
+      "Cross-platform desktop & mobile (Electron/React Native)"
+    ]
+  },
+  "php": {
+    "id": "php",
+    "name": "PHP",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "8.3+",
+    "file_extension": ".php",
+    "versions": [
+      "8.3+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=PHP%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "ruby": {
+    "id": "ruby",
+    "name": "Ruby",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "3.3+",
+    "file_extension": ".rb",
+    "versions": [
+      "3.3+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Ruby%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "perl": {
+    "id": "perl",
+    "name": "Perl",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "5.38+",
+    "file_extension": ".pl",
+    "versions": [
+      "5.38+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Perl%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "lua": {
+    "id": "lua",
+    "name": "Lua",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "5.4+",
+    "file_extension": ".lua",
+    "versions": [
+      "5.4+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Lua%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "bash": {
+    "id": "bash",
+    "name": "Bash",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "5.2+",
+    "file_extension": ".sh",
+    "versions": [
+      "5.2+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Bash%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "zsh": {
+    "id": "zsh",
+    "name": "Zsh",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "5.9+",
+    "file_extension": ".zsh",
+    "versions": [
+      "5.9+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Zsh%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "fish": {
+    "id": "fish",
+    "name": "Fish",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "3.7+",
+    "file_extension": ".fish",
+    "versions": [
+      "3.7+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Fish%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "powershell": {
+    "id": "powershell",
+    "name": "PowerShell",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "OOP",
+      "Interpreted"
+    ],
+    "version": "7.4+",
+    "file_extension": ".ps1",
+    "versions": [
+      "7.4+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=PowerShell%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, OOP, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "OOP"
+    ]
+  },
+  "sh": {
+    "id": "sh",
+    "name": "sh (POSIX)",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "POSIX.1-2024",
+    "file_extension": ".sh",
+    "versions": [
+      "POSIX.1-2024"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=sh%20(POSIX)%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "ksh": {
+    "id": "ksh",
+    "name": "KornShell",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "ksh93u+",
+    "file_extension": ".ksh",
+    "versions": [
+      "ksh93u+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=KornShell%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "csh": {
+    "id": "csh",
+    "name": "C Shell",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "csh",
+    "file_extension": ".csh",
+    "versions": [
+      "csh"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=C%20Shell%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "tcsh": {
+    "id": "tcsh",
+    "name": "tcsh",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "6.24+",
+    "file_extension": ".csh",
+    "versions": [
+      "6.24+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=tcsh%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Interpreted"
+    ]
+  },
+  "tcl": {
+    "id": "tcl",
+    "name": "Tcl",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "8.6+",
+    "file_extension": ".tcl",
+    "versions": [
+      "8.6+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Tcl%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "awk": {
+    "id": "awk",
+    "name": "AWK",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Data-driven",
+      "Scripting",
+      "Interpreted"
+    ],
+    "version": "GNU AWK 5.3",
+    "file_extension": ".awk",
+    "versions": [
+      "GNU AWK 5.3"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=AWK%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Data-driven, Scripting, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Data-driven",
+      "Scripting"
+    ]
+  },
+  "sed": {
+    "id": "sed",
+    "name": "Sed",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Stream Editor",
+      "Scripting"
+    ],
+    "version": "GNU sed 4.9",
+    "file_extension": ".sed",
+    "versions": [
+      "GNU sed 4.9"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Sed%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Stream Editor, Scripting paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Stream Editor",
+      "Scripting"
+    ]
+  },
+  "expect": {
+    "id": "expect",
+    "name": "Expect",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Automation",
+      "Interpreted"
+    ],
+    "version": "5.45+",
+    "file_extension": ".exp",
+    "versions": [
+      "5.45+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Expect%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Automation, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Automation"
+    ]
+  },
+  "rexx": {
+    "id": "rexx",
+    "name": "Rexx",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Procedural",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "ANSI X3.274",
+    "file_extension": ".rexx",
+    "versions": [
+      "ANSI X3.274"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Rexx%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Procedural",
+      "Dynamic"
+    ]
+  },
+  "applescript": {
+    "id": "applescript",
+    "name": "AppleScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Event-driven",
+      "Interpreted"
+    ],
+    "version": "2.8",
+    "file_extension": ".applescript",
+    "versions": [
+      "2.8"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=AppleScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Event-driven, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Event-driven"
+    ]
+  },
+  "autohotkey": {
+    "id": "autohotkey",
+    "name": "AutoHotkey",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Scripting",
+      "Automation",
+      "Interpreted"
+    ],
+    "version": "2.0+",
+    "file_extension": ".ahk",
+    "versions": [
+      "2.0+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=AutoHotkey%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Scripting, Automation, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Scripting",
+      "Automation"
+    ]
+  },
+  "actionscript": {
+    "id": "actionscript",
+    "name": "ActionScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "JIT Compiled"
+    ],
+    "version": "3.0",
+    "file_extension": ".as",
+    "versions": [
+      "3.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=ActionScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, JIT Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "hack": {
+    "id": "hack",
+    "name": "Hack",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "JIT Compiled"
+    ],
+    "version": "HHVM 4.x",
+    "file_extension": ".hack",
+    "versions": [
+      "HHVM 4.x"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Hack%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, JIT Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "coffeescript": {
+    "id": "coffeescript",
+    "name": "CoffeeScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Transpiled"
+    ],
+    "version": "2.7+",
+    "file_extension": ".coffee",
+    "versions": [
+      "2.7+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=CoffeeScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "livescript": {
+    "id": "livescript",
+    "name": "LiveScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Transpiled"
+    ],
+    "version": "1.6+",
+    "file_extension": ".ls",
+    "versions": [
+      "1.6+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=LiveScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "moonscript": {
+    "id": "moonscript",
+    "name": "MoonScript",
+    "category": "Web & Scripting",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "Transpiled"
+    ],
+    "version": "0.5+",
+    "file_extension": ".moon",
+    "versions": [
+      "0.5+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=MoonScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Web & Scripting applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "kotlin": {
+    "id": "kotlin",
+    "name": "Kotlin",
+    "category": "Enterprise",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "JVM"
+    ],
+    "version": "2.0+",
+    "file_extension": ".kt",
+    "versions": [
+      "1.9",
+      "2.0+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled to JVM Bytecode / Native / JS",
+    "official_docs": "https://kotlinlang.org/docs/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "First-class null safety (T vs T?), smart casts, extension functions, data classes."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Automated JVM garbage collection or Kotlin/Native ref-counted memory manager."
+    },
+    "concurrency_model": [
+      "Coroutines (suspend functions)",
+      "Structured Concurrency",
+      "Flow (Reactive Streams)",
+      "Channels"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Unchecked exceptions; Result<T> type in standard library; runCatching idiom."
+    },
+    "best_suited_for": [
+      "Modern Android development (Google standard)",
+      "JVM backend microservices (Ktor, Spring Boot)",
+      "Multiplatform (KMP for iOS & Android shared logic)"
+    ]
+  },
+  "scala": {
+    "id": "scala",
+    "name": "Scala",
+    "category": "Enterprise",
+    "paradigm": [
+      "Functional",
+      "OOP",
+      "Static",
+      "JVM"
+    ],
+    "version": "3.4+",
+    "file_extension": ".scala",
+    "versions": [
+      "3.4+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Scala%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, OOP, Static, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "Functional",
+      "OOP"
+    ]
+  },
+  "groovy": {
+    "id": "groovy",
+    "name": "Groovy",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "JVM"
+    ],
+    "version": "4.0+",
+    "file_extension": ".groovy",
+    "versions": [
+      "4.0+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Groovy%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "clojure": {
+    "id": "clojure",
+    "name": "Clojure",
+    "category": "Enterprise",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "JVM"
+    ],
+    "version": "1.12+",
+    "file_extension": ".clj",
+    "versions": [
+      "1.12+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Clojure%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "csharp": {
+    "id": "csharp",
+    "name": "C#",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      ".NET"
+    ],
+    "version": "12.0+",
+    "file_extension": ".cs",
+    "versions": [
+      ".NET 7",
+      ".NET 8 LTS",
+      ".NET 9"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled to IL Bytecode (CLR JIT / Native AOT)",
+    "official_docs": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Nullable reference types, pattern matching, records, LINQ, generics, Span<T>."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "CLR generational garbage collector with support for Native AOT and stackalloc."
+    },
+    "concurrency_model": [
+      "Task-based Asynchronous Pattern (async/await)",
+      "Thread pool & Channels",
+      "PLINQ & Parallel.ForEach"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Structured exception handling (try / catch / finally / when filters)."
+    },
+    "best_suited_for": [
+      "Enterprise APIs & Cloud microservices (.NET / ASP.NET Core)",
+      "Game development (Unity)",
+      "Windows desktop software",
+      "Cross-platform mobile (MAUI)"
+    ]
+  },
+  "fsharp": {
+    "id": "fsharp",
+    "name": "F#",
+    "category": "Enterprise",
+    "paradigm": [
+      "Functional",
+      "Static",
+      ".NET"
+    ],
+    "version": "8.0+",
+    "file_extension": ".fs",
+    "versions": [
+      "8.0+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=F%23%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, .NET paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "vbnet": {
+    "id": "vbnet",
+    "name": "Visual Basic .NET",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      ".NET"
+    ],
+    "version": "16.9+",
+    "file_extension": ".vb",
+    "versions": [
+      "16.9+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Visual%20Basic%20.NET%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, .NET paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "cpp_cli": {
+    "id": "cpp_cli",
+    "name": "C++/CLI",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      ".NET"
+    ],
+    "version": "C++/CLI",
+    "file_extension": ".cpp",
+    "versions": [
+      "C++/CLI"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=C%2B%2B%2FCLI%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, .NET paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "delphi": {
+    "id": "delphi",
+    "name": "Delphi",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "Compiled"
+    ],
+    "version": "12 Athens",
+    "file_extension": ".pas",
+    "versions": [
+      "12 Athens"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Delphi%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "freepascal": {
+    "id": "freepascal",
+    "name": "Free Pascal",
+    "category": "Enterprise",
+    "paradigm": [
+      "Procedural",
+      "OOP",
+      "Compiled"
+    ],
+    "version": "3.2+",
+    "file_extension": ".pas",
+    "versions": [
+      "3.2+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Free%20Pascal%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, OOP, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "Procedural",
+      "OOP"
+    ]
+  },
+  "objectpascal": {
+    "id": "objectpascal",
+    "name": "Object Pascal",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Modern",
+    "file_extension": ".pas",
+    "versions": [
+      "Modern"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Object%20Pascal%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "xtend": {
+    "id": "xtend",
+    "name": "Xtend",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "JVM"
+    ],
+    "version": "2.35+",
+    "file_extension": ".xtend",
+    "versions": [
+      "2.35+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Xtend%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "ceylon": {
+    "id": "ceylon",
+    "name": "Ceylon",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "JVM"
+    ],
+    "version": "1.3+",
+    "file_extension": ".ceylon",
+    "versions": [
+      "1.3+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Ceylon%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "fantom": {
+    "id": "fantom",
+    "name": "Fantom",
+    "category": "Enterprise",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "JVM"
+    ],
+    "version": "1.0+",
+    "file_extension": ".fan",
+    "versions": [
+      "1.0+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Fantom%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "golo": {
+    "id": "golo",
+    "name": "Golo",
+    "category": "Enterprise",
+    "paradigm": [
+      "Dynamic",
+      "JVM"
+    ],
+    "version": "3.4+",
+    "file_extension": ".golo",
+    "versions": [
+      "3.4+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Golo%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Dynamic, JVM paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Enterprise applications",
+      "Dynamic",
+      "JVM"
+    ]
+  },
+  "haskell": {
+    "id": "haskell",
+    "name": "Haskell",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Compiled"
+    ],
+    "version": "GHC 9.8+",
+    "file_extension": ".hs",
+    "versions": [
+      "GHC 9.8+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Haskell%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "ocaml": {
+    "id": "ocaml",
+    "name": "OCaml",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Compiled"
+    ],
+    "version": "5.1+",
+    "file_extension": ".ml",
+    "versions": [
+      "5.1+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=OCaml%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "sml": {
+    "id": "sml",
+    "name": "Standard ML",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Compiled"
+    ],
+    "version": "SML/NJ",
+    "file_extension": ".sml",
+    "versions": [
+      "SML/NJ"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Standard%20ML%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "reasonml": {
+    "id": "reasonml",
+    "name": "ReasonML",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Transpiled"
+    ],
+    "version": "3.x",
+    "file_extension": ".re",
+    "versions": [
+      "3.x"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=ReasonML%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "erlang": {
+    "id": "erlang",
+    "name": "Erlang",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Concurrent",
+      "Compiled"
+    ],
+    "version": "OTP 26+",
+    "file_extension": ".erl",
+    "versions": [
+      "OTP 26+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Erlang%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Concurrent, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Concurrent"
+    ]
+  },
+  "elixir": {
+    "id": "elixir",
+    "name": "Elixir",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Concurrent",
+      "Compiled"
+    ],
+    "version": "1.16+",
+    "file_extension": ".ex",
+    "versions": [
+      "1.16+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Elixir%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Concurrent, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Concurrent"
+    ]
+  },
+  "gleam": {
+    "id": "gleam",
+    "name": "Gleam",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Compiled"
+    ],
+    "version": "1.0+",
+    "file_extension": ".gleam",
+    "versions": [
+      "1.0+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Gleam%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "commonlisp": {
+    "id": "commonlisp",
+    "name": "Common Lisp",
+    "category": "Functional",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Compiled"
+    ],
+    "version": "SBCL 2.4",
+    "file_extension": ".lisp",
+    "versions": [
+      "SBCL 2.4"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Common%20Lisp%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "scheme": {
+    "id": "scheme",
+    "name": "Scheme",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "R7RS",
+    "file_extension": ".scm",
+    "versions": [
+      "R7RS"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Scheme%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "racket": {
+    "id": "racket",
+    "name": "Racket",
+    "category": "Functional",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "8.12+",
+    "file_extension": ".rkt",
+    "versions": [
+      "8.12+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Racket%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "elisp": {
+    "id": "elisp",
+    "name": "Emacs Lisp",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "29.x",
+    "file_extension": ".el",
+    "versions": [
+      "29.x"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Emacs%20Lisp%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "fennel": {
+    "id": "fennel",
+    "name": "Fennel",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Transpiled"
+    ],
+    "version": "1.4+",
+    "file_extension": ".fnl",
+    "versions": [
+      "1.4+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Fennel%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "hy": {
+    "id": "hy",
+    "name": "Hy",
+    "category": "Functional",
+    "paradigm": [
+      "Lisp",
+      "Dynamic",
+      "Transpiled"
+    ],
+    "version": "0.29+",
+    "file_extension": ".hy",
+    "versions": [
+      "0.29+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Hy%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Lisp, Dynamic, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Lisp",
+      "Dynamic"
+    ]
+  },
+  "elm": {
+    "id": "elm",
+    "name": "Elm",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Transpiled"
+    ],
+    "version": "0.19+",
+    "file_extension": ".elm",
+    "versions": [
+      "0.19+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Elm%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "purescript": {
+    "id": "purescript",
+    "name": "PureScript",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Transpiled"
+    ],
+    "version": "0.15+",
+    "file_extension": ".purs",
+    "versions": [
+      "0.15+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=PureScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "rescript": {
+    "id": "rescript",
+    "name": "ReScript",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Static",
+      "Transpiled"
+    ],
+    "version": "11.x",
+    "file_extension": ".res",
+    "versions": [
+      "11.x"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=ReScript%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Functional, Static, Transpiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Static"
+    ]
+  },
+  "idris": {
+    "id": "idris",
+    "name": "Idris",
+    "category": "Functional",
+    "paradigm": [
+      "Dependent Types",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Idris 2",
+    "file_extension": ".idr",
+    "versions": [
+      "Idris 2"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Idris%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Dependent Types, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Dependent Types",
+      "Static"
+    ]
+  },
+  "agda": {
+    "id": "agda",
+    "name": "Agda",
+    "category": "Functional",
+    "paradigm": [
+      "Dependent Types",
+      "Static",
+      "Compiled"
+    ],
+    "version": "2.6+",
+    "file_extension": ".agda",
+    "versions": [
+      "2.6+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Agda%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Dependent Types, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Dependent Types",
+      "Static"
+    ]
+  },
+  "coq": {
+    "id": "coq",
+    "name": "Coq",
+    "category": "Functional",
+    "paradigm": [
+      "Proof Assistant",
+      "Dependent Types",
+      "Compiled"
+    ],
+    "version": "8.18+",
+    "file_extension": ".v",
+    "versions": [
+      "8.18+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Coq%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Proof Assistant, Dependent Types, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Proof Assistant",
+      "Dependent Types"
+    ]
+  },
+  "lean": {
+    "id": "lean",
+    "name": "Lean",
+    "category": "Functional",
+    "paradigm": [
+      "Proof Assistant",
+      "Functional",
+      "Compiled"
+    ],
+    "version": "4.x",
+    "file_extension": ".lean",
+    "versions": [
+      "4.x"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Lean%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Proof Assistant, Functional, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Proof Assistant",
+      "Functional"
+    ]
+  },
+  "pure": {
+    "id": "pure",
+    "name": "Pure",
+    "category": "Functional",
+    "paradigm": [
+      "Functional",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "0.68+",
+    "file_extension": ".pure",
+    "versions": [
+      "0.68+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Pure%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Functional, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Functional applications",
+      "Functional",
+      "Dynamic"
+    ]
+  },
+  "r": {
+    "id": "r",
+    "name": "R",
+    "category": "Data Science",
+    "paradigm": [
+      "Statistical",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "4.3+",
+    "file_extension": ".r",
+    "versions": [
+      "4.3+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=R%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Statistical, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Statistical",
+      "Dynamic"
+    ]
+  },
+  "julia": {
+    "id": "julia",
+    "name": "Julia",
+    "category": "Data Science",
+    "paradigm": [
+      "Multi-paradigm",
+      "Dynamic",
+      "JIT Compiled"
+    ],
+    "version": "1.10+",
+    "file_extension": ".jl",
+    "versions": [
+      "1.10+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Julia%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Dynamic, JIT Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Multi-paradigm",
+      "Dynamic"
+    ]
+  },
+  "matlab": {
+    "id": "matlab",
+    "name": "MATLAB",
+    "category": "Data Science",
+    "paradigm": [
+      "Numerical",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "R2024a",
+    "file_extension": ".m",
+    "versions": [
+      "R2024a"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=MATLAB%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Numerical, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Numerical",
+      "Dynamic"
+    ]
+  },
+  "octave": {
+    "id": "octave",
+    "name": "GNU Octave",
+    "category": "Data Science",
+    "paradigm": [
+      "Numerical",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "8.4+",
+    "file_extension": ".m",
+    "versions": [
+      "8.4+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=GNU%20Octave%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Numerical, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Numerical",
+      "Dynamic"
+    ]
+  },
+  "sas": {
+    "id": "sas",
+    "name": "SAS",
+    "category": "Data Science",
+    "paradigm": [
+      "Statistical",
+      "Data-driven",
+      "Interpreted"
+    ],
+    "version": "9.4+",
+    "file_extension": ".sas",
+    "versions": [
+      "9.4+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SAS%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Statistical, Data-driven, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Statistical",
+      "Data-driven"
+    ]
+  },
+  "wolfram": {
+    "id": "wolfram",
+    "name": "Wolfram Language",
+    "category": "Data Science",
+    "paradigm": [
+      "Symbolic",
+      "Functional",
+      "Interpreted"
+    ],
+    "version": "14.0",
+    "file_extension": ".wl",
+    "versions": [
+      "14.0"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Wolfram%20Language%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Symbolic, Functional, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Symbolic",
+      "Functional"
+    ]
+  },
+  "maple": {
+    "id": "maple",
+    "name": "Maple",
+    "category": "Data Science",
+    "paradigm": [
+      "Symbolic",
+      "Procedural",
+      "Interpreted"
+    ],
+    "version": "2024",
+    "file_extension": ".mpl",
+    "versions": [
+      "2024"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Maple%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Symbolic, Procedural, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Symbolic",
+      "Procedural"
+    ]
+  },
+  "fortran": {
+    "id": "fortran",
+    "name": "Fortran",
+    "category": "Data Science",
+    "paradigm": [
+      "Procedural",
+      "Static",
+      "Compiled"
+    ],
+    "version": "Fortran 2023",
+    "file_extension": ".f90",
+    "versions": [
+      "Fortran 2023"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Fortran%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Procedural, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Procedural",
+      "Static"
+    ]
+  },
+  "apl": {
+    "id": "apl",
+    "name": "APL",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "Dyalog 19",
+    "file_extension": ".apl",
+    "versions": [
+      "Dyalog 19"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=APL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Dynamic"
+    ]
+  },
+  "j_lang": {
+    "id": "j_lang",
+    "name": "J",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "J9.5",
+    "file_extension": ".ijs",
+    "versions": [
+      "J9.5"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=J%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Dynamic"
+    ]
+  },
+  "k_lang": {
+    "id": "k_lang",
+    "name": "K",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "kdb+ 4.0",
+    "file_extension": ".k",
+    "versions": [
+      "kdb+ 4.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=K%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Dynamic"
+    ]
+  },
+  "q_lang": {
+    "id": "q_lang",
+    "name": "Q",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "q/kdb+ 4.0",
+    "file_extension": ".q",
+    "versions": [
+      "q/kdb+ 4.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Q%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Dynamic"
+    ]
+  },
+  "bqn": {
+    "id": "bqn",
+    "name": "BQN",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "BQN",
+    "file_extension": ".bqn",
+    "versions": [
+      "BQN"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=BQN%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Dynamic"
+    ]
+  },
+  "sac": {
+    "id": "sac",
+    "name": "SAC",
+    "category": "Data Science",
+    "paradigm": [
+      "Array-oriented",
+      "Functional",
+      "Compiled"
+    ],
+    "version": "1.3",
+    "file_extension": ".sac",
+    "versions": [
+      "1.3"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=SAC%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Array-oriented, Functional, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Data Science applications",
+      "Array-oriented",
+      "Functional"
+    ]
+  },
+  "swift": {
+    "id": "swift",
+    "name": "Swift",
+    "category": "Mobile",
+    "paradigm": [
+      "Multi-paradigm",
+      "Static",
+      "Compiled"
+    ],
+    "version": "5.10+",
+    "file_extension": ".swift",
+    "versions": [
+      "5.9",
+      "6.0+"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled (Native LLVM)",
+    "official_docs": "https://www.swift.org/documentation/",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Protocol-oriented programming, optionals, value types (structs/enums), generics."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": true,
+      "borrowing": true,
+      "manual": false,
+      "details": "Automatic Reference Counting (ARC) with weak/unowned references; Swift 6 non-copyable types."
+    },
+    "concurrency_model": [
+      "Actors (data race safety)",
+      "Async/Await",
+      "Structured Tasks & TaskGroups",
+      "Sendable protocol"
+    ],
+    "error_model": {
+      "exceptions": false,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Typed throws with 'try', 'do-catch' pattern, Result<Success, Failure> enum."
+    },
+    "best_suited_for": [
+      "Apple ecosystem (iOS, macOS, watchOS, visionOS)",
+      "Server-side Swift (Vapor)",
+      "Systems tooling on Darwin"
+    ]
+  },
+  "objectivec": {
+    "id": "objectivec",
+    "name": "Objective-C",
+    "category": "Mobile",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "Compiled"
+    ],
+    "version": "2.0",
+    "file_extension": ".m",
+    "versions": [
+      "2.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Objective-C%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Mobile applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "objectivecpp": {
+    "id": "objectivecpp",
+    "name": "Objective-C++",
+    "category": "Mobile",
+    "paradigm": [
+      "OOP",
+      "Multi-paradigm",
+      "Compiled"
+    ],
+    "version": "2.0",
+    "file_extension": ".mm",
+    "versions": [
+      "2.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Objective-C%2B%2B%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Multi-paradigm, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Mobile applications",
+      "OOP",
+      "Multi-paradigm"
+    ]
+  },
+  "dart": {
+    "id": "dart",
+    "name": "Dart",
+    "category": "Mobile",
+    "paradigm": [
+      "OOP",
+      "Static",
+      "Compiled"
+    ],
+    "version": "3.3+",
+    "file_extension": ".dart",
+    "versions": [
+      "3.3+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Dart%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to OOP, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Mobile applications",
+      "OOP",
+      "Static"
+    ]
+  },
+  "sql": {
+    "id": "sql",
+    "name": "SQL",
+    "category": "Database",
+    "paradigm": [
+      "Declarative",
+      "Query"
+    ],
+    "version": "SQL:2023",
+    "file_extension": ".sql",
+    "versions": [
+      "SQL:2023"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Declarative",
+      "Query"
+    ]
+  },
+  "plsql": {
+    "id": "plsql",
+    "name": "PL/SQL",
+    "category": "Database",
+    "paradigm": [
+      "Procedural",
+      "Declarative",
+      "Query"
+    ],
+    "version": "Oracle 23c",
+    "file_extension": ".pls",
+    "versions": [
+      "Oracle 23c"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=PL%2FSQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Procedural",
+      "Declarative"
+    ]
+  },
+  "tsql": {
+    "id": "tsql",
+    "name": "T-SQL",
+    "category": "Database",
+    "paradigm": [
+      "Procedural",
+      "Declarative",
+      "Query"
+    ],
+    "version": "SQL Server 2022",
+    "file_extension": ".sql",
+    "versions": [
+      "SQL Server 2022"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=T-SQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Procedural",
+      "Declarative"
+    ]
+  },
+  "plpgsql": {
+    "id": "plpgsql",
+    "name": "PL/pgSQL",
+    "category": "Database",
+    "paradigm": [
+      "Procedural",
+      "Declarative",
+      "Query"
+    ],
+    "version": "PostgreSQL 16",
+    "file_extension": ".sql",
+    "versions": [
+      "PostgreSQL 16"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=PL%2FpgSQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Procedural",
+      "Declarative"
+    ]
+  },
+  "prolog": {
+    "id": "prolog",
+    "name": "Prolog",
+    "category": "Database",
+    "paradigm": [
+      "Logic",
+      "Declarative",
+      "Interpreted"
+    ],
+    "version": "ISO Prolog",
+    "file_extension": ".pl",
+    "versions": [
+      "ISO Prolog"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Prolog%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Logic, Declarative, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Logic",
+      "Declarative"
+    ]
+  },
+  "mercury": {
+    "id": "mercury",
+    "name": "Mercury",
+    "category": "Database",
+    "paradigm": [
+      "Logic",
+      "Functional",
+      "Compiled"
+    ],
+    "version": "22.01",
+    "file_extension": ".m",
+    "versions": [
+      "22.01"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Mercury%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Logic, Functional, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Logic",
+      "Functional"
+    ]
+  },
+  "datalog": {
+    "id": "datalog",
+    "name": "Datalog",
+    "category": "Database",
+    "paradigm": [
+      "Logic",
+      "Declarative",
+      "Query"
+    ],
+    "version": "Standard",
+    "file_extension": ".dl",
+    "versions": [
+      "Standard"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Datalog%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Logic, Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Logic",
+      "Declarative"
+    ]
+  },
+  "logtalk": {
+    "id": "logtalk",
+    "name": "Logtalk",
+    "category": "Database",
+    "paradigm": [
+      "OOP",
+      "Logic",
+      "Interpreted"
+    ],
+    "version": "3.73+",
+    "file_extension": ".lgt",
+    "versions": [
+      "3.73+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Logtalk%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Logic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "OOP",
+      "Logic"
+    ]
+  },
+  "sparql": {
+    "id": "sparql",
+    "name": "SPARQL",
+    "category": "Database",
+    "paradigm": [
+      "Declarative",
+      "Query"
+    ],
+    "version": "1.1",
+    "file_extension": ".rq",
+    "versions": [
+      "1.1"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SPARQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Declarative",
+      "Query"
+    ]
+  },
+  "cypher": {
+    "id": "cypher",
+    "name": "Cypher",
+    "category": "Database",
+    "paradigm": [
+      "Declarative",
+      "Graph Query"
+    ],
+    "version": "Neo4j 5",
+    "file_extension": ".cypher",
+    "versions": [
+      "Neo4j 5"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Cypher%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Declarative, Graph Query paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Declarative",
+      "Graph Query"
+    ]
+  },
+  "gremlin": {
+    "id": "gremlin",
+    "name": "Gremlin",
+    "category": "Database",
+    "paradigm": [
+      "Imperative",
+      "Graph Traversal"
+    ],
+    "version": "3.7",
+    "file_extension": ".groovy",
+    "versions": [
+      "3.7"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Gremlin%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Imperative, Graph Traversal paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Imperative",
+      "Graph Traversal"
+    ]
+  },
+  "graphql": {
+    "id": "graphql",
+    "name": "GraphQL",
+    "category": "Database",
+    "paradigm": [
+      "Declarative",
+      "Query"
+    ],
+    "version": "June 2024",
+    "file_extension": ".graphql",
+    "versions": [
+      "June 2024"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=GraphQL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Declarative, Query paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Database applications",
+      "Declarative",
+      "Query"
+    ]
+  },
+  "verilog": {
+    "id": "verilog",
+    "name": "Verilog",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "Concurrent",
+      "Synthesizable"
+    ],
+    "version": "IEEE 1364-2005",
+    "file_extension": ".v",
+    "versions": [
+      "IEEE 1364-2005"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Verilog%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, Concurrent, Synthesizable paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "Concurrent"
+    ]
+  },
+  "systemverilog": {
+    "id": "systemverilog",
+    "name": "SystemVerilog",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "OOP",
+      "Synthesizable"
+    ],
+    "version": "IEEE 1800-2023",
+    "file_extension": ".sv",
+    "versions": [
+      "IEEE 1800-2023"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SystemVerilog%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, OOP, Synthesizable paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "OOP"
+    ]
+  },
+  "vhdl": {
+    "id": "vhdl",
+    "name": "VHDL",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "Concurrent",
+      "Synthesizable"
+    ],
+    "version": "IEEE 1076-2019",
+    "file_extension": ".vhd",
+    "versions": [
+      "IEEE 1076-2019"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=VHDL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, Concurrent, Synthesizable paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "Concurrent"
+    ]
+  },
+  "chisel": {
+    "id": "chisel",
+    "name": "Chisel",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "Functional",
+      "Embedded DSL"
+    ],
+    "version": "6.x",
+    "file_extension": ".scala",
+    "versions": [
+      "6.x"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Chisel%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, Functional, Embedded DSL paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "Functional"
+    ]
+  },
+  "spinalhdl": {
+    "id": "spinalhdl",
+    "name": "SpinalHDL",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "OOP",
+      "Embedded DSL"
+    ],
+    "version": "1.10+",
+    "file_extension": ".scala",
+    "versions": [
+      "1.10+"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SpinalHDL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, OOP, Embedded DSL paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "OOP"
+    ]
+  },
+  "bluespec": {
+    "id": "bluespec",
+    "name": "Bluespec",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "Functional",
+      "Synthesizable"
+    ],
+    "version": "BSV",
+    "file_extension": ".bsv",
+    "versions": [
+      "BSV"
+    ],
+    "difficulty": "Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Bluespec%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, Functional, Synthesizable paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Actor model / Immutable data"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": true,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "Functional"
+    ]
+  },
+  "myhdl": {
+    "id": "myhdl",
+    "name": "MyHDL",
+    "category": "HDL",
+    "paradigm": [
+      "HDL",
+      "Python-embedded",
+      "Synthesizable"
+    ],
+    "version": "0.11",
+    "file_extension": ".py",
+    "versions": [
+      "0.11"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=MyHDL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to HDL, Python-embedded, Synthesizable paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "HDL applications",
+      "HDL",
+      "Python-embedded"
+    ]
+  },
+  "cobol": {
+    "id": "cobol",
+    "name": "COBOL",
+    "category": "Historical",
+    "paradigm": [
+      "Procedural",
+      "Compiled"
+    ],
+    "version": "COBOL 2023",
+    "file_extension": ".cob",
+    "versions": [
+      "COBOL 2023"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=COBOL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Procedural",
+      "Compiled"
+    ]
+  },
+  "basic": {
+    "id": "basic",
+    "name": "BASIC",
+    "category": "Historical",
+    "paradigm": [
+      "Procedural",
+      "Interpreted"
+    ],
+    "version": "QuickBASIC",
+    "file_extension": ".bas",
+    "versions": [
+      "QuickBASIC"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=BASIC%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Procedural",
+      "Interpreted"
+    ]
+  },
+  "algol": {
+    "id": "algol",
+    "name": "ALGOL",
+    "category": "Historical",
+    "paradigm": [
+      "Procedural",
+      "Compiled"
+    ],
+    "version": "ALGOL 68",
+    "file_extension": ".alg",
+    "versions": [
+      "ALGOL 68"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=ALGOL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Procedural",
+      "Compiled"
+    ]
+  },
+  "simula": {
+    "id": "simula",
+    "name": "Simula",
+    "category": "Historical",
+    "paradigm": [
+      "OOP",
+      "Compiled"
+    ],
+    "version": "Simula 67",
+    "file_extension": ".sim",
+    "versions": [
+      "Simula 67"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=Simula%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "OOP",
+      "Compiled"
+    ]
+  },
+  "smalltalk": {
+    "id": "smalltalk",
+    "name": "Smalltalk",
+    "category": "Historical",
+    "paradigm": [
+      "OOP",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "Squeak 6.0",
+    "file_extension": ".st",
+    "versions": [
+      "Squeak 6.0"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Smalltalk%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to OOP, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "OOP",
+      "Dynamic"
+    ]
+  },
+  "pli": {
+    "id": "pli",
+    "name": "PL/I",
+    "category": "Historical",
+    "paradigm": [
+      "Multi-paradigm",
+      "Compiled"
+    ],
+    "version": "Enterprise PL/I",
+    "file_extension": ".pli",
+    "versions": [
+      "Enterprise PL/I"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=PL%2FI%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Multi-paradigm, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Multi-paradigm",
+      "Compiled"
+    ]
+  },
+  "snobol": {
+    "id": "snobol",
+    "name": "SNOBOL",
+    "category": "Historical",
+    "paradigm": [
+      "Pattern-matching",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "SNOBOL4",
+    "file_extension": ".sno",
+    "versions": [
+      "SNOBOL4"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=SNOBOL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Pattern-matching, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Pattern-matching",
+      "Dynamic"
+    ]
+  },
+  "mumps": {
+    "id": "mumps",
+    "name": "MUMPS",
+    "category": "Historical",
+    "paradigm": [
+      "Procedural",
+      "Dynamic",
+      "Interpreted"
+    ],
+    "version": "M/MUMPS",
+    "file_extension": ".mps",
+    "versions": [
+      "M/MUMPS"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=MUMPS%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Procedural, Dynamic, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Procedural",
+      "Dynamic"
+    ]
+  },
+  "rpg": {
+    "id": "rpg",
+    "name": "RPG",
+    "category": "Historical",
+    "paradigm": [
+      "Procedural",
+      "Static",
+      "Compiled"
+    ],
+    "version": "RPG IV / ILE",
+    "file_extension": ".rpgle",
+    "versions": [
+      "RPG IV / ILE"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=RPG%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Static",
+      "strength": "Strong",
+      "inference": true,
+      "details": "Static typing conforming to Procedural, Static, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Procedural",
+      "Static"
+    ]
+  },
+  "autocoder": {
+    "id": "autocoder",
+    "name": "AutoCoder",
+    "category": "Historical",
+    "paradigm": [
+      "Low-level",
+      "Assembly-like"
+    ],
+    "version": "IBM 1401",
+    "file_extension": ".ac",
+    "versions": [
+      "IBM 1401"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=AutoCoder%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Low-level, Assembly-like paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Low-level",
+      "Assembly-like"
+    ]
+  },
+  "ipl": {
+    "id": "ipl",
+    "name": "IPL",
+    "category": "Historical",
+    "paradigm": [
+      "List Processing",
+      "Low-level"
+    ],
+    "version": "IPL-V",
+    "file_extension": ".ipl",
+    "versions": [
+      "IPL-V"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=IPL%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to List Processing, Low-level paradigms."
+    },
+    "memory_model": {
+      "gc": false,
+      "ownership": false,
+      "borrowing": false,
+      "manual": true,
+      "details": "Direct memory management or stack allocation."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "List Processing",
+      "Low-level"
+    ]
+  },
+  "comtran": {
+    "id": "comtran",
+    "name": "COMTRAN",
+    "category": "Historical",
+    "paradigm": [
+      "Business",
+      "Compiled"
+    ],
+    "version": "COMTRAN",
+    "file_extension": ".ctr",
+    "versions": [
+      "COMTRAN"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=COMTRAN%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Business, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Business",
+      "Compiled"
+    ]
+  },
+  "flowmatic": {
+    "id": "flowmatic",
+    "name": "FLOW-MATIC",
+    "category": "Historical",
+    "paradigm": [
+      "Business",
+      "Compiled"
+    ],
+    "version": "FLOW-MATIC",
+    "file_extension": ".fm",
+    "versions": [
+      "FLOW-MATIC"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Compiled",
+    "official_docs": "https://www.google.com/search?q=FLOW-MATIC%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Business, Compiled paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Business",
+      "Compiled"
+    ]
+  },
+  "shortcode": {
+    "id": "shortcode",
+    "name": "Short Code",
+    "category": "Historical",
+    "paradigm": [
+      "Mathematical",
+      "Interpreted"
+    ],
+    "version": "Short Code",
+    "file_extension": ".sc",
+    "versions": [
+      "Short Code"
+    ],
+    "difficulty": "Beginner-Intermediate",
+    "execution": "Interpreted / VM",
+    "official_docs": "https://www.google.com/search?q=Short%20Code%20programming%20language%20official%20documentation",
+    "type_system": {
+      "typing": "Dynamic",
+      "strength": "Strong",
+      "inference": false,
+      "details": "Dynamic typing conforming to Mathematical, Interpreted paradigms."
+    },
+    "memory_model": {
+      "gc": true,
+      "ownership": false,
+      "borrowing": false,
+      "manual": false,
+      "details": "Managed runtime memory model."
+    },
+    "concurrency_model": [
+      "Event Loop / Async"
+    ],
+    "error_model": {
+      "exceptions": true,
+      "result_type": false,
+      "error_values": false,
+      "panic_recover": false,
+      "details": "Exception or status value propagation."
+    },
+    "best_suited_for": [
+      "Historical applications",
+      "Mathematical",
+      "Interpreted"
+    ]
+  }
+}
