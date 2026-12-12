@@ -1,7 +1,10 @@
 import { initTheme } from './theme.js';
+import { initI18n, t } from './i18n.js';
 import { loadRegistry, loadConcepts, registerServiceWorker, getPrismLanguage } from './data-loader.js';
 import { generateMigrationPlan } from './agent-tools.js';
 import { initCommandPalette } from './command-palette.js';
+
+initI18n();
 
 const TRANSLATION_PRESETS = {
   error_handling: {
@@ -295,8 +298,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     sourceLang = sourceSelect ? sourceSelect.value : 'python';
     targetLang = targetSelect ? targetSelect.value : 'go';
 
-    if (labelSource) labelSource.textContent = `Source Code (${sourceLang.toUpperCase()})`;
-    if (labelTarget) labelTarget.textContent = `Translated Code (${targetLang.toUpperCase()})`;
+    if (labelSource) labelSource.textContent = t('translate.sourceLabel', { lang: sourceLang.toUpperCase() });
+    if (labelTarget) labelTarget.textContent = t('translate.targetLabel', { lang: targetLang.toUpperCase() });
 
     const srcCode = preset[sourceLang] || preset.python || '// Source code template';
     const tgtCode = preset[targetLang] || preset.go || `// Translated idiomatic ${targetLang} code`;
@@ -313,8 +316,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (diffExplanation) {
       diffExplanation.innerHTML = `
-        <p><strong>Underlying Model Difference:</strong> ${analysis?.diff || 'Translating between dynamic and static paradigms requires mapping execution lifetimes and error propagation.'}</p>
-        <p style="margin-top: 8px;"><strong>Idiomaticity Guarantee:</strong> Output refactored to eliminate unidiomatic anti-patterns (e.g. avoided raw exception unwinding in Go/Rust; leveraged type-safe constructs).</p>
+        <p><strong>${t('translate.underlying')}</strong> ${analysis?.diff || t('translate.defaultDiff')}</p>
+        <p style="margin-top: 8px;"><strong>${t('translate.idiomaticity')}</strong> ${t('translate.idiomaticityBody')}</p>
       `;
     }
   }
@@ -337,16 +340,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (copySourceBtn && sourceEditor) {
     copySourceBtn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(sourceEditor.value);
-      copySourceBtn.textContent = '✓';
-      setTimeout(() => copySourceBtn.textContent = '📋 Copy', 1500);
+      copySourceBtn.textContent = t('common.copied');
+      setTimeout(() => copySourceBtn.textContent = t('common.copy'), 1500);
     });
   }
 
   if (copyTargetBtn && targetOutput) {
     copyTargetBtn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(targetOutput.textContent);
-      copyTargetBtn.textContent = '✓';
-      setTimeout(() => copyTargetBtn.textContent = '📋 Copy', 1500);
+      copyTargetBtn.textContent = t('common.copied');
+      setTimeout(() => copyTargetBtn.textContent = t('common.copy'), 1500);
     });
   }
 
@@ -357,8 +360,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       url.searchParams.set('from', sourceLang);
       url.searchParams.set('to', targetLang);
       await navigator.clipboard.writeText(url.href);
-      shareBtn.textContent = '✓ Copied Link!';
-      setTimeout(() => shareBtn.textContent = '🔗 Share', 1800);
+      shareBtn.textContent = t('common.copiedLink');
+      setTimeout(() => shareBtn.textContent = t('common.share'), 1800);
     });
   }
 
@@ -411,8 +414,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const text = Array.from(migrationStepsList.querySelectorAll('li')).map(li => li.textContent).join('\n');
       if (text) {
         await navigator.clipboard.writeText(text);
-        copyPlanBtn.textContent = '✓ Copied!';
-        setTimeout(() => copyPlanBtn.textContent = '📋 Copy Plan', 1500);
+        copyPlanBtn.textContent = t('translate.copiedPlan');
+        setTimeout(() => copyPlanBtn.textContent = t('translate.copyPlan'), 1500);
       }
     });
   }

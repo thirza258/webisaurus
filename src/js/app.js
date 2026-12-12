@@ -1,8 +1,11 @@
 import { initTheme } from './theme.js';
+import { initI18n, t, translateCategory, translateConceptName } from './i18n.js';
 import { loadRegistry, loadConcepts, loadSnippets, loadLanguageProfiles, loadSemanticKnowledge, getPrismLanguage, preloadSnippets, registerServiceWorker } from './data-loader.js';
 import { initCommandPalette } from './command-palette.js';
 import { getPlaygroundInfo } from './playground.js';
 import { parseIntent } from './intent-parser.js';
+
+initI18n();
 
 document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
@@ -77,7 +80,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             const title = document.createElement('div');
             title.classList.add('category-title');
-            title.textContent = catName;
+            title.textContent = translateCategory(catName);
             group.appendChild(title);
 
             langs.forEach(lang => {
@@ -168,29 +171,29 @@ document.addEventListener('DOMContentLoaded', async () => {
                 profileCard.innerHTML = `
                     <div class="profile-specs-grid">
                         <div class="profile-spec-item">
-                            <span class="profile-spec-label">Type System</span>
-                            <span class="profile-spec-value">${profile.type_system?.typing || 'Static'} (${profile.type_system?.strength || 'Strong'})</span>
+                            <span class="profile-spec-label">${t('compare.typeSystem')}</span>
+                            <span class="profile-spec-value">${profile.type_system?.typing || t('compare.static')} (${profile.type_system?.strength || t('compare.strong')})</span>
                         </div>
                         <div class="profile-spec-item">
-                            <span class="profile-spec-label">Memory Model</span>
-                            <span class="profile-spec-value">${profile.memory_model?.gc ? 'Garbage Collected' : (profile.memory_model?.ownership ? 'Ownership / Borrowing' : 'Manual / Stack')}</span>
+                            <span class="profile-spec-label">${t('compare.memoryModel')}</span>
+                            <span class="profile-spec-value">${profile.memory_model?.gc ? t('compare.gc') : (profile.memory_model?.ownership ? t('compare.ownership') : t('compare.manual'))}</span>
                         </div>
                         <div class="profile-spec-item">
-                            <span class="profile-spec-label">Execution & Difficulty</span>
-                            <span class="profile-spec-value">${profile.execution || 'Compiled'} • ${profile.difficulty || 'Intermediate'}</span>
+                            <span class="profile-spec-label">${t('compare.executionDifficulty')}</span>
+                            <span class="profile-spec-value">${profile.execution || t('compare.compiled')} • ${profile.difficulty || t('compare.intermediate')}</span>
                         </div>
                         <div class="profile-spec-item">
-                            <span class="profile-spec-label">Error Model</span>
-                            <span class="profile-spec-value">${profile.error_model?.result_type ? 'Result<T, E>' : (profile.error_model?.error_values ? 'Error Values' : 'Exceptions')}</span>
+                            <span class="profile-spec-label">${t('compare.errorModel')}</span>
+                            <span class="profile-spec-value">${profile.error_model?.result_type ? t('compare.resultType') : (profile.error_model?.error_values ? t('compare.errorValues') : t('compare.exceptions'))}</span>
                         </div>
                     </div>
                     <div class="profile-desc-row">
                         <p>${profile.type_system?.details || ''}</p>
                         ${profile.best_suited_for && profile.best_suited_for.length ? `
                             <div class="profile-suited-tags">
-                                <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);align-self:center;">Best Suited:</span>
-                                ${profile.best_suited_for.map(t => `<span class="profile-tag">${t}</span>`).join('')}
-                                ${profile.official_docs ? `<a href="${profile.official_docs}" target="_blank" rel="noopener noreferrer" class="profile-tag" style="text-decoration:underline;color:var(--accent);">Docs ↗</a>` : ''}
+                                <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);align-self:center;">${t('compare.bestSuited')}</span>
+                                ${profile.best_suited_for.map(tag => `<span class="profile-tag">${tag}</span>`).join('')}
+                                ${profile.official_docs ? `<a href="${profile.official_docs}" target="_blank" rel="noopener noreferrer" class="profile-tag" style="text-decoration:underline;color:var(--accent);">${t('common.docs')}</a>` : ''}
                             </div>
                         ` : ''}
                     </div>
@@ -217,7 +220,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 
                 const catTitle = document.createElement('h2');
                 catTitle.classList.add('concept-category-title');
-                catTitle.textContent = categoryObj.category;
+                catTitle.textContent = translateCategory(categoryObj.category);
                 catHeader.appendChild(catTitle);
 
                 conceptsGrid.appendChild(catHeader);
@@ -234,7 +237,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                         const title = document.createElement('h3');
                         title.classList.add('concept-title');
-                        title.textContent = concept.name;
+                        title.textContent = translateConceptName(concept.concept_id, concept.name);
 
                         // Action buttons group (Copy + Compare) (P2)
                         const actionsDiv = document.createElement('div');
@@ -243,15 +246,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                         // Cross-Navigation: Compare button (P2)
                         const compareLink = document.createElement('a');
                         compareLink.classList.add('concept-action-btn');
-                        compareLink.title = 'Compare this concept in Multi-Language Comparator';
+                        compareLink.title = t('index.compareTitle');
                         compareLink.href = `compare.html?concept=${concept.concept_id}&slots=${langId},${defaultPeer}`;
-                        compareLink.textContent = '⇄ Compare';
+                        compareLink.textContent = t('common.compare');
                         actionsDiv.appendChild(compareLink);
 
                         // Copy code button
                         const copyBtn = document.createElement('button');
                         copyBtn.classList.add('copy-btn');
-                        copyBtn.textContent = '📋 Copy';
+                        copyBtn.textContent = t('common.copy');
                         actionsDiv.appendChild(copyBtn);
 
                         header.appendChild(title);
@@ -274,16 +277,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                             copyBtn.addEventListener('click', async () => {
                                 try {
                                     await navigator.clipboard.writeText(snippet.code);
-                                    copyBtn.textContent = '✓ Copied!';
+                                    copyBtn.textContent = t('common.copied');
                                     setTimeout(() => {
-                                        copyBtn.textContent = '📋 Copy';
+                                        copyBtn.textContent = t('common.copy');
                                     }, 1800);
                                 } catch (err) {
                                     console.error('Failed to copy', err);
                                 }
                             });
                         } else {
-                            codeEl.textContent = 'No snippet available for this concept.';
+                            codeEl.textContent = t('common.noSnippet');
                             notesEl.textContent = '';
                             copyBtn.style.display = 'none';
                         }
@@ -306,7 +309,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                                 if (idioms && idioms.length) {
                                     semHtml += `
-                                        <div class="concept-semantics-title">Canonical Idioms</div>
+                                        <div class="concept-semantics-title">${t('compare.canonicalIdioms')}</div>
                                         <ul class="concept-idioms-list">
                                             ${idioms.map(i => `<li>${i}</li>`).join('')}
                                         </ul>
@@ -316,9 +319,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                                 if (mistake) {
                                     semHtml += `
                                         <div class="concept-mistake-alert">
-                                            <strong>⚠ Common Mistake:</strong> ${mistake.mistake}<br>
-                                            <span style="color:var(--text-muted);font-size:0.78rem;">Why: ${mistake.why}</span><br>
-                                            <span style="color:var(--accent);font-weight:500;">Preferred:</span> ${mistake.preferred}
+                                            <strong>${t('compare.commonMistake')}</strong> ${mistake.mistake}<br>
+                                            <span style="color:var(--text-muted);font-size:0.78rem;">${t('compare.why')} ${mistake.why}</span><br>
+                                            <span style="color:var(--accent);font-weight:500;">${t('compare.preferred')}</span> ${mistake.preferred}
                                         </div>
                                     `;
                                 }
@@ -437,9 +440,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             shareBtn.addEventListener('click', async () => {
                 try {
                     await navigator.clipboard.writeText(window.location.href);
-                    shareBtn.textContent = '✓ Copied Link!';
+                    shareBtn.textContent = t('common.copiedLink');
                     setTimeout(() => {
-                        shareBtn.textContent = '🔗 Share';
+                        shareBtn.textContent = t('common.share');
                     }, 1800);
                 } catch (err) {
                     console.error('Failed to copy share link', err);

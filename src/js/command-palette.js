@@ -1,5 +1,7 @@
 // Webisaurus Command Palette — Keyboard-First Quick Switcher (Ctrl+K / Cmd+K / /)
 
+import { t, translateCategory, translateConceptName } from './i18n.js';
+
 export function initCommandPalette({ registry = [], concepts = [], onSelectLanguage, onSelectConcept }) {
   // Create palette DOM if it doesn't already exist
   let overlay = document.querySelector('#command-palette-overlay');
@@ -9,17 +11,17 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
     overlay.className = 'palette-overlay';
     overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML = `
-      <div class="palette-container" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="palette-container" role="dialog" aria-modal="true" aria-label="${t('palette.dialogLabel')}">
         <div class="palette-header">
           <span class="palette-search-icon">🔍</span>
-          <input type="text" class="palette-input" placeholder="Search 140 languages, 24 concepts, or actions..." aria-label="Search languages and concepts" autocomplete="off" spellcheck="false">
-          <button class="palette-close-btn" aria-label="Close command palette">ESC</button>
+          <input type="text" class="palette-input" placeholder="${t('palette.placeholder')}" aria-label="${t('palette.searchAria')}" autocomplete="off" spellcheck="false">
+          <button class="palette-close-btn" aria-label="${t('common.close')}">ESC</button>
         </div>
         <div class="palette-results" id="palette-results" role="listbox"></div>
         <div class="palette-footer">
-          <span class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-          <span class="palette-hint"><kbd>↵</kbd> Select</span>
-          <span class="palette-hint"><kbd>esc</kbd> Dismiss</span>
+          <span class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> ${t('palette.navigate')}</span>
+          <span class="palette-hint"><kbd>↵</kbd> ${t('palette.select')}</span>
+          <span class="palette-hint"><kbd>esc</kbd> ${t('palette.dismiss')}</span>
         </div>
       </div>
     `;
@@ -69,48 +71,48 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
     if (!q || 'explorer'.includes(q) || 'single'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Go to Single Language Explorer',
-        badge: 'Navigation',
+        title: t('palette.goExplorer'),
+        badge: t('palette.badgeNav'),
         action: () => { window.location.href = 'index.html'; }
       });
     }
     if (!q || 'compare'.includes(q) || 'comparator'.includes(q) || 'diff'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Go to Multi-Language Comparator',
-        badge: 'Navigation',
+        title: t('palette.goCompare'),
+        badge: t('palette.badgeNav'),
         action: () => { window.location.href = 'compare.html'; }
       });
     }
     if (!q || 'learn'.includes(q) || 'curriculum'.includes(q) || 'practice'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Go to Language Learning Mode',
-        badge: 'Navigation',
+        title: t('palette.goLearn'),
+        badge: t('palette.badgeNav'),
         action: () => { window.location.href = 'learn.html'; }
       });
     }
     if (!q || 'translate'.includes(q) || 'migration'.includes(q) || 'convert'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Go to Code Translation & Migration',
-        badge: 'Navigation',
+        title: t('palette.goTranslate'),
+        badge: t('palette.badgeNav'),
         action: () => { window.location.href = 'translate.html'; }
       });
     }
     if (!q || 'agent'.includes(q) || 'ai'.includes(q) || 'intelligence'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Go to Webisaurus Intelligence Agent',
-        badge: 'Navigation',
+        title: t('palette.goAgent'),
+        badge: t('palette.badgeNav'),
         action: () => { window.location.href = 'agent.html'; }
       });
     }
     if (!q || 'theme'.includes(q) || 'dark'.includes(q) || 'light'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Toggle Dark / Light Theme',
-        badge: 'Appearance',
+        title: t('palette.toggleTheme'),
+        badge: t('palette.badgeAppearance'),
         action: () => {
           const btn = document.querySelector('#theme-toggle');
           if (btn) btn.click();
@@ -120,8 +122,8 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
     if (!q || 'share'.includes(q) || 'link'.includes(q) || 'copy'.includes(q)) {
       items.push({
         type: 'action',
-        title: 'Copy Current Page Link',
-        badge: 'Share',
+        title: t('palette.copyLink'),
+        badge: t('palette.badgeShare'),
         action: async () => {
           await navigator.clipboard.writeText(window.location.href);
         }
@@ -144,7 +146,7 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
           type: 'language',
           id: lang.id,
           title: lang.name,
-          badge: lang.category || 'Language',
+          badge: translateCategory(lang.category || 'Language'),
           subtitle: (lang.paradigm || []).slice(0, 2).join(', '),
           action: () => {
             if (typeof onSelectLanguage === 'function') {
@@ -161,7 +163,9 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
     if (flatConcepts.length > 0) {
       const matchedConcepts = flatConcepts.filter(c => {
         if (!q) return false; // Only show concepts when query is typed, or top 4 if no query
+        const localizedName = translateConceptName(c.id, c.name).toLowerCase();
         return c.name.toLowerCase().includes(q) ||
+               localizedName.includes(q) ||
                c.id.toLowerCase().includes(q) ||
                c.category.toLowerCase().includes(q);
       }).slice(0, 8);
@@ -170,8 +174,8 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
         items.push({
           type: 'concept',
           id: concept.id,
-          title: concept.name,
-          badge: concept.category,
+          title: translateConceptName(concept.id, concept.name),
+          badge: translateCategory(concept.category),
           action: () => {
             if (typeof onSelectConcept === 'function') {
               onSelectConcept(concept.id);
@@ -197,7 +201,7 @@ export function initCommandPalette({ registry = [], concepts = [], onSelectLangu
     resultsContainer.innerHTML = '';
     if (items.length === 0) {
       resultsContainer.innerHTML = `
-        <div class="palette-empty">No matching languages or concepts for "${query}"</div>
+        <div class="palette-empty">${t('palette.emptyFor', { query })}</div>
       `;
       return;
     }

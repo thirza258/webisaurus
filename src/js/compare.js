@@ -1,6 +1,9 @@
 import { initTheme } from './theme.js';
+import { initI18n, t, translateCategory, translateConceptName } from './i18n.js';
 import { loadRegistry, loadConcepts, loadSnippets, loadLanguageProfiles, loadSemanticKnowledge, getPrismLanguage, preloadSnippets, registerServiceWorker } from './data-loader.js';
 import { initCommandPalette } from './command-palette.js';
+
+initI18n();
 
 document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
@@ -23,13 +26,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (conceptSelect && concepts) {
         concepts.forEach(categoryObj => {
             const optgroup = document.createElement('optgroup');
-            optgroup.label = categoryObj.category;
+            optgroup.label = translateCategory(categoryObj.category);
             
             if (categoryObj.concepts) {
                 categoryObj.concepts.forEach(concept => {
                     const option = document.createElement('option');
                     option.value = concept.concept_id;
-                    option.textContent = concept.name;
+                    option.textContent = translateConceptName(concept.concept_id, concept.name);
                     optgroup.appendChild(option);
                 });
             }
@@ -60,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             Object.entries(categories).forEach(([catName, langs]) => {
                 const optgroup = document.createElement('optgroup');
-                optgroup.label = catName;
+                optgroup.label = translateCategory(catName);
                 langs.forEach(lang => {
                     const option = document.createElement('option');
                     option.value = lang.id;
@@ -94,6 +97,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
     
+    // Localize slot action tooltips (slot numbers are parameterized)
+    document.querySelectorAll('.swap-btn').forEach((btn) => {
+        const targetSlot = (btn.dataset.swap || '').split('-')[1] || '1';
+        btn.setAttribute('title', t('compare.swapWith', { n: targetSlot }));
+    });
+
     // Add/Remove 3rd slot elements
     const addSlotBtn = document.querySelector('#add-slot-btn');
     const removeSlotBtn = document.querySelector('#remove-slot-btn');
@@ -221,9 +230,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             try {
                 syncUrlState();
                 await navigator.clipboard.writeText(window.location.href);
-                shareCompareBtn.textContent = '✓ Copied Link!';
+                shareCompareBtn.textContent = t('common.copiedLink');
                 setTimeout(() => {
-                    shareCompareBtn.textContent = '🔗 Share';
+                    shareCompareBtn.textContent = t('common.share');
                 }, 1800);
             } catch (err) {
                 console.error('Failed to copy share link', err);
@@ -267,7 +276,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
         } else {
-            codeEl.textContent = 'No snippet available.';
+            codeEl.textContent = t('common.noSnippet');
             notesEl.textContent = '';
         }
     }
@@ -303,21 +312,21 @@ document.addEventListener('DOMContentLoaded', async () => {
             card.innerHTML = `
                 <h3>
                     <span>${langObj?.name || langId.toUpperCase()}</span>
-                    <span class="badge" style="font-size:0.7rem;">${profile.type_system?.typing || 'Static'}</span>
+                    <span class="badge" style="font-size:0.7rem;">${profile.type_system?.typing || t('compare.static')}</span>
                 </h3>
                 <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:8px; line-height:1.5;">
-                    <strong>Memory:</strong> ${profile.memory_model?.gc ? 'Garbage Collected' : (profile.memory_model?.ownership ? 'Ownership/Borrowing' : 'Manual/Stack')}<br>
-                    <strong>Execution:</strong> ${profile.execution || 'Compiled'}
+                    <strong>${t('compare.memory')}</strong> ${profile.memory_model?.gc ? t('compare.gc') : (profile.memory_model?.ownership ? t('compare.ownership') : t('compare.manual'))}<br>
+                    <strong>${t('compare.execution')}</strong> ${profile.execution || t('compare.compiled')}
                 </div>
                 ${idioms.length ? `
-                    <div style="font-size:0.76rem; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-top:8px;">Canonical Idiom:</div>
+                    <div style="font-size:0.76rem; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-top:8px;">${t('compare.canonicalIdiom')}</div>
                     <ul class="concept-idioms-list" style="font-size:0.82rem;">
                         ${idioms.map(i => `<li>${i}</li>`).join('')}
                     </ul>
                 ` : ''}
                 ${mistake ? `
                     <div class="concept-mistake-alert" style="margin-top:8px;">
-                        <strong>Pitfall:</strong> ${mistake.mistake}
+                        <strong>${t('compare.pitfall')}</strong> ${mistake.mistake}
                     </div>
                 ` : ''}
             `;
@@ -325,10 +334,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         if (actionsRow && activeLangs.length >= 2) {
+            const from = activeLangs[0].toUpperCase();
+            const to = activeLangs[1].toUpperCase();
+            const agentPrompt = t('compare.agentPrompt', { langs: activeLangs.join(' and ') });
             actionsRow.innerHTML = `
-                <a href="learn.html?from=${activeLangs[0]}&to=${activeLangs[1]}" class="action-btn">🎓 Learn ${activeLangs[1].toUpperCase()} from ${activeLangs[0].toUpperCase()}</a>
-                <a href="translate.html?from=${activeLangs[0]}&to=${activeLangs[1]}" class="action-btn">🔀 Translate between ${activeLangs[0].toUpperCase()} and ${activeLangs[1].toUpperCase()}</a>
-                <a href="agent.html?prompt=${encodeURIComponent(`Compare ${activeLangs.join(' and ')} error handling and semantics`)}" class="action-btn" style="background:var(--accent-subtle); color:var(--accent); border-color:var(--accent);">✨ Ask Agent about this comparison</a>
+                <a href="learn.html?from=${activeLangs[0]}&to=${activeLangs[1]}" class="action-btn">${t('compare.learnFrom', { from, to })}</a>
+                <a href="translate.html?from=${activeLangs[0]}&to=${activeLangs[1]}" class="action-btn">${t('compare.translateBetween', { from, to })}</a>
+                <a href="agent.html?prompt=${encodeURIComponent(agentPrompt)}" class="action-btn" style="background:var(--accent-subtle); color:var(--accent); border-color:var(--accent);">${t('compare.askAgent')}</a>
             `;
         }
     }

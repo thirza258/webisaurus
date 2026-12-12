@@ -76,6 +76,13 @@
     - ✅ Standalone window capability, installable on desktop and mobile
     - ✅ 100% functional in air-gapped environments via Service Worker Cache API
 
+11. **Multilingual Interface (i18n)** (`src/js/i18n.js`):
+    - ✅ Five locales: English (`en`), Russian (`ru`), Indonesian (`id`), Chinese/Mandarin (`zh`), Spanish (`es`)
+    - ✅ Navbar language switcher injected globally, persisted via `localStorage` (`webisaurus-locale`) with `navigator.languages` auto-detection
+    - ✅ `data-i18n`, `data-i18n-placeholder`, `data-i18n-title`, `data-i18n-aria-label` attribute engine with English fallback
+    - ✅ Localized navigation, buttons, placeholders, concept/category names, command palette, Learn, Translate, Agent, privacy and terms framing
+    - ✅ Sets `<html lang>` dynamically for accessibility; cache bumped to `webisaurus-static-v8`
+
 ---
 
 ## 🎨 UI/UX & Design Directives (Enforced)
@@ -88,7 +95,7 @@
 ## 🏗️ Technical Stack (Implemented)
 - **Markup**: Semantic HTML5 (`src/index.html`, `src/compare.html`, `src/learn.html`, `src/translate.html`, `src/agent.html`)
 - **Styles**: Vanilla CSS (`src/css/main.css`, `src/css/compare.css`, `src/css/learn.css`, `src/css/translate.css`, `src/css/agent.css`, `src/css/syntax-theme.css`)
-- **Logic**: Vanilla ES6+ Modules (`app.js`, `compare.js`, `learn.js`, `translate.js`, `agent-ui.js`, `agent-engine.js`, `agent-tools.js`, `intent-parser.js`, `data-loader.js`, `theme.js`)
+- **Logic**: Vanilla ES6+ Modules (`app.js`, `compare.js`, `learn.js`, `translate.js`, `agent-ui.js`, `agent-engine.js`, `agent-tools.js`, `intent-parser.js`, `data-loader.js`, `theme.js`, `i18n.js`)
 - **Caching & Offline**: Service Worker (`src/sw.js`) + `localStorage` SWR engine
 - **Highlighter**: Prism.js 1.29.0 locally bundled (`src/js/vendor/prism.min.js`)
 - **Server**: Nginx Alpine (`Dockerfile`, `nginx.conf`, `docker-compose.yml`)

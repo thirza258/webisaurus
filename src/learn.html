@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webisaurus — Learn Programming Languages</title>
+  <title data-i18n="learn.title">Webisaurus — Learn Programming Languages</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -21,19 +21,19 @@
     <div class="navbar-container">
       <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
       <nav class="navbar-nav">
-        <a href="index.html" class="nav-link">Explorer</a>
-        <a href="compare.html" class="nav-link">Compare</a>
-        <a href="learn.html" class="nav-link active">Learn</a>
-        <a href="translate.html" class="nav-link">Translate</a>
-        <a href="agent.html" class="nav-link">Agent</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.explorer">Explorer</a>
+        <a href="compare.html" class="nav-link" data-i18n="nav.compare">Compare</a>
+        <a href="learn.html" class="nav-link active" data-i18n="nav.learn">Learn</a>
+        <a href="translate.html" class="nav-link" data-i18n="nav.translate">Translate</a>
+        <a href="agent.html" class="nav-link" data-i18n="nav.agent">Agent</a>
       </nav>
       <div class="navbar-actions">
-        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
+        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette" data-i18n-aria-label="common.paletteOpen">
           <span>🔍</span>
-          <span>Search...</span>
+          <span data-i18n="common.search">Search...</span>
           <kbd class="palette-kbd">Ctrl K</kbd>
         </button>
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" data-i18n-aria-label="common.themeToggle">
           <span class="theme-icon">☀️</span>
         </button>
       </div>
@@ -46,7 +46,7 @@
       <div class="learn-header-bar">
         <div class="learn-selectors">
           <div class="learn-select-group">
-            <label for="from-lang-select">I already know:</label>
+            <label for="from-lang-select" data-i18n="learn.iKnow">I already know:</label>
             <select id="from-lang-select" class="learn-select">
               <option value="python">Python</option>
               <option value="javascript">JavaScript</option>
@@ -60,7 +60,7 @@
           </div>
           <span class="learn-arrow">→</span>
           <div class="learn-select-group">
-            <label for="to-lang-select">I want to learn:</label>
+            <label for="to-lang-select" data-i18n="learn.wantLearn">I want to learn:</label>
             <select id="to-lang-select" class="learn-select">
               <option value="go">Go</option>
               <option value="rust">Rust</option>
@@ -75,7 +75,7 @@
         </div>
         <div class="learn-progress-box">
           <span class="progress-pill" id="progress-summary">📊 0 completed</span>
-          <button id="share-learn-btn" class="action-btn" title="Copy link to this learning curriculum">🔗 Share Path</button>
+          <button id="share-learn-btn" class="action-btn" title="Copy link to this learning curriculum" data-i18n-title="learn.shareTitle" data-i18n="learn.sharePath">🔗 Share Path</button>
         </div>
       </div>
 
@@ -89,9 +89,9 @@
 
       <!-- Tabs Navigation -->
       <div class="learn-tabs">
-        <button class="learn-tab-btn active" data-tab="overview">Mental Model & Shifts</button>
-        <button class="learn-tab-btn" data-tab="lessons">Progressive Lessons</button>
-        <button class="learn-tab-btn" data-tab="practice">Interactive Practice</button>
+        <button class="learn-tab-btn active" data-tab="overview" data-i18n="learn.tabOverview">Mental Model & Shifts</button>
+        <button class="learn-tab-btn" data-tab="lessons" data-i18n="learn.tabLessons">Progressive Lessons</button>
+        <button class="learn-tab-btn" data-tab="practice" data-i18n="learn.tabPractice">Interactive Practice</button>
       </div>
 
       <!-- Tab 1: Mental Model Overview -->
@@ -101,13 +101,13 @@
         </div>
         <div class="skills-columns">
           <div class="skills-card">
-            <h3>✓ Transferable Knowledge (What You Know)</h3>
+            <h3 data-i18n="learn.transferable">✓ Transferable Knowledge (What You Know)</h3>
             <ul class="skills-list" id="transferable-list">
               <!-- Populated by JS -->
             </ul>
           </div>
           <div class="skills-card">
-            <h3>⚠ New Conceptual Hurdles (What to Learn)</h3>
+            <h3 data-i18n="learn.hurdles">⚠ New Conceptual Hurdles (What to Learn)</h3>
             <ul class="skills-list" id="hurdles-list">
               <!-- Populated by JS -->
             </ul>
@@ -122,7 +122,7 @@
             <!-- Nav buttons populated by JS -->
           </div>
           <div class="lesson-content" id="lesson-content">
-            <h2 class="lesson-title" id="lesson-title">Select a lesson</h2>
+            <h2 class="lesson-title" id="lesson-title" data-i18n="learn.selectLesson">Select a lesson</h2>
             <p class="lesson-summary" id="lesson-summary"></p>
             <div class="lesson-code-split">
               <div class="code-pane">
@@ -136,8 +136,8 @@
             </div>
             <div class="lesson-explanation" id="lesson-explanation"></div>
             <div class="lesson-actions">
-              <button id="mark-understood-btn" class="btn btn-secondary">✓ Mark Understood</button>
-              <button id="next-lesson-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Next Lesson →</button>
+              <button id="mark-understood-btn" class="btn btn-secondary" data-i18n="learn.markUnderstood">✓ Mark Understood</button>
+              <button id="next-lesson-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);" data-i18n="learn.next">Next Lesson →</button>
             </div>
           </div>
         </div>
@@ -147,7 +147,7 @@
       <div id="tab-practice" class="learn-tab-content" style="display: none;">
         <div class="practice-container">
           <div class="practice-header">
-            <h2 id="practice-title" style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 6px;">Hands-on Challenge</h2>
+            <h2 id="practice-title" style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 6px;" data-i18n="learn.challenge">Hands-on Challenge</h2>
             <p class="practice-instruction" id="practice-instruction">Loading challenge...</p>
           </div>
           <div class="practice-editor-box">
@@ -155,11 +155,11 @@
           </div>
           <div class="practice-toolbar">
             <div style="display: flex; gap: 8px;">
-              <button id="practice-verify-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Check Solution</button>
-              <button id="practice-hint-btn" class="action-btn">💡 Hint</button>
-              <button id="practice-solution-btn" class="action-btn">👁 Reveal Solution</button>
+              <button id="practice-verify-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);" data-i18n="learn.checkSolution">Check Solution</button>
+              <button id="practice-hint-btn" class="action-btn" data-i18n="learn.hint">💡 Hint</button>
+              <button id="practice-solution-btn" class="action-btn" data-i18n="learn.reveal">👁 Reveal Solution</button>
             </div>
-            <button id="practice-reset-btn" class="action-btn">↺ Reset</button>
+            <button id="practice-reset-btn" class="action-btn" data-i18n="learn.reset">↺ Reset</button>
           </div>
           <div id="practice-feedback" class="practice-feedback"></div>
         </div>
@@ -169,15 +169,18 @@
   </main>
 
   <footer class="footer">
-    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p><span data-i18n="footer.tagline">Webisaurus — Polyglot Syntax Reference</span> &bull;
+      <span data-i18n="footer.eduPrefix">This project is under</span>
+      <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a>
+      <span data-i18n="footer.eduSuffix">for educational purposes.</span></p>
     <p style="font-size: 0.85rem; margin-top: 8px;">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
-      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
-      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
-      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
-      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
-      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
-      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.explorer">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.compare">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.learn">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.translate">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.agent">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.privacy">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.terms">Terms of Service</a>
     </p>
   </footer>
 

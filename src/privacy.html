@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Webisaurus</title>
+  <title data-i18n="privacy.title">Privacy Policy — Webisaurus</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,14 +16,14 @@
     <div class="navbar-container">
       <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
       <nav class="navbar-nav">
-        <a href="index.html" class="nav-link">Explorer</a>
-        <a href="compare.html" class="nav-link">Compare</a>
-        <a href="learn.html" class="nav-link">Learn</a>
-        <a href="translate.html" class="nav-link">Translate</a>
-        <a href="agent.html" class="nav-link">Agent</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.explorer">Explorer</a>
+        <a href="compare.html" class="nav-link" data-i18n="nav.compare">Compare</a>
+        <a href="learn.html" class="nav-link" data-i18n="nav.learn">Learn</a>
+        <a href="translate.html" class="nav-link" data-i18n="nav.translate">Translate</a>
+        <a href="agent.html" class="nav-link" data-i18n="nav.agent">Agent</a>
       </nav>
       <div class="navbar-actions">
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" data-i18n-aria-label="common.themeToggle">
           <span class="theme-icon">☀️</span>
         </button>
       </div>
@@ -32,21 +32,21 @@
 
   <main class="main-content" style="max-width: 860px; margin: 40px auto; padding: 0 20px;">
     <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px 28px; box-shadow: var(--shadow-sm); margin-bottom: 24px;">
-      <span style="display: inline-block; font-family: var(--font-code); font-size: 0.8rem; padding: 4px 8px; background: var(--badge-bg); color: var(--badge-text); border-radius: var(--radius-sm); margin-bottom: 12px;">LOCAL PRIVACY &amp; DATA SOVEREIGNTY</span>
-      <h1 style="font-size: 2rem; margin: 0 0 12px 0;">Privacy Policy</h1>
-      <p style="color: var(--text-secondary); margin: 0; line-height: 1.6;">
+      <span style="display: inline-block; font-family: var(--font-code); font-size: 0.8rem; padding: 4px 8px; background: var(--badge-bg); color: var(--badge-text); border-radius: var(--radius-sm); margin-bottom: 12px;" data-i18n="legal.privacyKicker">LOCAL PRIVACY &amp; DATA SOVEREIGNTY</span>
+      <h1 style="font-size: 2rem; margin: 0 0 12px 0;" data-i18n="legal.privacyHeading">Privacy Policy</h1>
+      <p style="color: var(--text-secondary); margin: 0; line-height: 1.6;" data-i18n="legal.privacyIntro">
         Webisaurus is a free, open-access polyglot syntax reference and language comparison tool.
       </p>
     </div>
 
     <div style="background: var(--bg-surface); border-left: 4px solid var(--success); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 32px; border: 1px solid var(--border-color); border-left-width: 4px;">
-      <strong style="color: var(--text-primary);">🔒 100% Fully Self-Hosted Platform:</strong>
-      <p style="margin: 6px 0 0 0; color: var(--text-secondary); line-height: 1.5; font-size: 0.95rem;">
+      <strong style="color: var(--text-primary);" data-i18n="legal.privacySelfHostedTitle">🔒 100% Fully Self-Hosted Platform:</strong>
+      <p style="margin: 6px 0 0 0; color: var(--text-secondary); line-height: 1.5; font-size: 0.95rem;" data-i18n="legal.privacySelfHostedBody">
         This application is fully self-hosted on private infrastructure. Your data does not go anywhere: no query searches, code comparisons, or personal data are collected, sold, or transmitted to external third-party data brokers.
       </p>
     </div>
 
-    <div style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem; margin-bottom: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+    <div style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem; margin-bottom: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);" data-i18n="legal.effective">
       Effective Date: November 1, 2026 &bull; Version 1.1
     </div>
 
@@ -89,18 +89,26 @@
   </main>
 
   <footer class="footer">
-    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p><span data-i18n="footer.tagline">Webisaurus — Polyglot Syntax Reference</span> &bull;
+      <span data-i18n="footer.eduPrefix">This project is under</span>
+      <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a>
+      <span data-i18n="footer.eduSuffix">for educational purposes.</span></p>
     <p style="font-size: 0.85rem; margin-top: 8px;">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
-      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
-      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
-      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
-      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
-      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
-      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.explorer">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.compare">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.learn">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.translate">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.agent">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.privacy">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.terms">Terms of Service</a>
     </p>
   </footer>
 
-  <script src="js/theme.js"></script>
+  <script type="module">
+    import { initTheme } from './js/theme.js';
+    import { initI18n } from './js/i18n.js';
+    initTheme();
+    initI18n();
+  </script>
 </body>
 </html>

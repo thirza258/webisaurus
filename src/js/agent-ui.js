@@ -1,7 +1,10 @@
 import { initTheme } from './theme.js';
+import { initI18n, t } from './i18n.js';
 import { loadRegistry, loadConcepts, registerServiceWorker } from './data-loader.js';
 import { AgentEngine } from './agent-engine.js';
 import { initCommandPalette } from './command-palette.js';
+
+initI18n();
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
@@ -35,9 +38,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateProviderUI() {
     const prov = localStorage.getItem('webisaurus_agent_provider') || 'deterministic';
     if (providerBadge) {
-      if (prov === 'deterministic') providerBadge.textContent = 'Deterministic Grounded Mode (Offline)';
-      else if (prov === 'ollama') providerBadge.textContent = 'Local Ollama Grounded Mode';
-      else providerBadge.textContent = `${prov.toUpperCase()} BYOK Mode`;
+      if (prov === 'deterministic') providerBadge.textContent = t('agent.deterministicBadge');
+      else if (prov === 'ollama') providerBadge.textContent = t('agent.ollamaBadge');
+      else providerBadge.textContent = t('agent.byokBadge', { provider: prov.toUpperCase() });
     }
   }
   updateProviderUI();
@@ -152,10 +155,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     assistantMsg.innerHTML = `
       <div class="agent-plan-box" id="active-plan-box">
         <span>⚡</span>
-        <span class="plan-status">Planning knowledge retrieval...</span>
+        <span class="plan-status">${t('agent.planning')}</span>
         <div class="agent-plan-tools" id="active-tools-chips"></div>
       </div>
-      <div class="assistant-body" style="color: var(--text-muted); font-size: 0.9rem;">Retrieving verified Webisaurus language facts...</div>
+      <div class="assistant-body" style="color: var(--text-muted); font-size: 0.9rem;">${t('agent.retrieving')}</div>
     `;
     feed.appendChild(assistantMsg);
     assistantMsg.scrollIntoView({ behavior: 'smooth' });
@@ -167,7 +170,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const response = await agent.processQuery(query, (progress) => {
         if (progress.tool) {
-          statusEl.textContent = `Executing: ${progress.tool}`;
+          statusEl.textContent = t('agent.executing', { tool: progress.tool });
           const chip = document.createElement('span');
           chip.className = 'tool-chip';
           chip.textContent = progress.tool;
@@ -175,8 +178,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
       });
 
-      statusEl.textContent = `Grounded via Webisaurus Tools (${response.tools_called?.join(', ') || 'deterministic'})`;
-      bodyEl.innerHTML = renderMarkdown(response.markdown || response.error || 'No result');
+      statusEl.textContent = t('agent.groundedVia', { tools: response.tools_called?.join(', ') || 'deterministic' });
+      bodyEl.innerHTML = renderMarkdown(response.markdown || response.error || t('agent.noResult'));
       bodyEl.style.color = 'var(--text-primary)';
 
       if (window.Prism) {
@@ -185,8 +188,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
       }
     } catch (err) {
-      statusEl.textContent = 'Execution error';
-      bodyEl.innerHTML = `<p style="color:var(--danger);">Error processing query: ${escapeHtml(err.message)}</p>`;
+      statusEl.textContent = t('agent.executionError');
+      bodyEl.innerHTML = `<p style="color:var(--danger);">${t('agent.errorProcessing', { message: escapeHtml(err.message) })}</p>`;
     }
 
     assistantMsg.scrollIntoView({ behavior: 'smooth' });

@@ -1,6 +1,8 @@
 // Webisaurus Natural Language Intent Parser
 // Translates user questions and intent phrases into deterministic routing actions
 
+import { t, translateConceptName } from './i18n.js';
+
 const KNOWN_LANGUAGES = [
   'python', 'javascript', 'typescript', 'go', 'rust', 'cpp', 'c', 'java', 'csharp',
   'kotlin', 'swift', 'ruby', 'php', 'zig', 'lua', 'bash', 'scala', 'dart', 'elixir',
@@ -79,7 +81,7 @@ export function parseIntent(query) {
     const l2 = matchedLangs[1] || 'go';
     const c = matchedConcept || 'error_handling';
     actions.push({
-      label: `Compare ${l1.toUpperCase()} vs ${l2.toUpperCase()} (${c.replace('_', ' ')})`,
+      label: t('intent.compare', { l1: l1.toUpperCase(), l2: l2.toUpperCase(), concept: translateConceptName(c, c.replace('_', ' ')) }),
       url: `compare.html?concept=${c}&slots=${l1},${l2}`,
       type: 'compare',
       icon: '⇄'
@@ -90,7 +92,7 @@ export function parseIntent(query) {
     const from = matchedLangs.find(l => q.includes(`from ${l}`)) || matchedLangs[0] || 'python';
     const to = matchedLangs.find(l => l !== from) || (from === 'python' ? 'go' : 'rust');
     actions.push({
-      label: `Learn ${to.toUpperCase()} for ${from.toUpperCase()} developers`,
+      label: t('intent.learn', { to: to.toUpperCase(), from: from.toUpperCase() }),
       url: `learn.html?from=${from}&to=${to}`,
       type: 'learn',
       icon: '🎓'
@@ -101,7 +103,7 @@ export function parseIntent(query) {
     const from = matchedLangs[0] || 'python';
     const to = matchedLangs[1] || (from === 'python' ? 'go' : 'rust');
     actions.push({
-      label: `Translate code: ${from.toUpperCase()} → ${to.toUpperCase()}`,
+      label: t('intent.translate', { from: from.toUpperCase(), to: to.toUpperCase() }),
       url: `translate.html?from=${from}&to=${to}`,
       type: 'translate',
       icon: '🔀'
@@ -112,7 +114,9 @@ export function parseIntent(query) {
     const lang = matchedLangs[0];
     const hash = matchedConcept ? `#${matchedConcept}` : '';
     actions.push({
-      label: `Explore ${lang.toUpperCase()}${matchedConcept ? ` → ${matchedConcept.replace('_', ' ')}` : ' Reference'}`,
+      label: matchedConcept
+        ? t('intent.explore', { lang: lang.toUpperCase(), concept: translateConceptName(matchedConcept, matchedConcept.replace('_', ' ')) })
+        : t('intent.exploreRef', { lang: lang.toUpperCase() }),
       url: `index.html?lang=${lang}${hash}`,
       type: 'explorer',
       icon: '↗'
@@ -121,7 +125,7 @@ export function parseIntent(query) {
 
   // Always offer Agent consultation
   actions.push({
-    label: `Ask Webisaurus Agent: "${query}"`,
+    label: t('intent.askAgent', { query }),
     url: `agent.html?prompt=${encodeURIComponent(query)}`,
     type: 'agent',
     icon: '✨'

@@ -151,3 +151,20 @@ This file records all significant technical, design, and structural decisions ma
 
 
 
+
+---
+
+## ADR-010: Zero-Dependency Interface Internationalization (i18n)
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: Webisaurus content and interface were English-only. The platform needs first-class interface support for Russian, Indonesian, Chinese (Mandarin), and Spanish while preserving its zero-backend, zero-build, offline-capable static architecture and its minimal dual-theme UI.
+- **Decision**:
+  - **Translation Engine**: Added `src/js/i18n.js` with a flat, keyed dictionary covering all five locales (English fallback). Exposes `initI18n()`, `t(key, params)`, `setLocale()`, `translateCategory()`, and `translateConceptName()`.
+  - **Declarative Markup**: Static UI copy uses `data-i18n`, `data-i18n-placeholder`, `data-i18n-title`, and `data-i18n-aria-label` attributes applied on load; dynamic renderers call `t()` and the concept/category translation helpers.
+  - **Locale Detection & Persistence**: Resolution order is `localStorage['webisaurus-locale']` → `navigator.languages` → English. The navbar switcher writes the preference and reloads once to re-render dynamic content cleanly; `<html lang>` is updated for accessibility.
+  - **Scope**: UI chrome, navigation, placeholders, command palette, concept/category labels, Learn/Translate/Agent controls, and legal-page framing are localized. Curated reference prose (snippet notes, language profiles, agent synthesis) remains in English as authoritative technical content.
+  - **Caching**: Service Worker cache bumped to `webisaurus-static-v8` and `js/i18n.js` added to pre-cached shell assets.
+- **Consequences**:
+  - Five-language interface with no framework, no build step, and no backend.
+  - New locales can be added by extending `SUPPORTED_LOCALES`, `LOCALE_META`, and the keyed dictionary.
+  - Language switching is a single reload; locale completeness is verifiable via the exported `TRANSLATIONS` map.

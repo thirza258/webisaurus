@@ -479,3 +479,46 @@ Implement the comprehensive Webisaurus AI Language Intelligence Platform PRD:
   - `http://localhost:10090/sw.js` (200 OK, v7 deployed)
   - `http://localhost:10090/sitemap.xml` (200 OK)
   - `http://localhost:10090/llms.txt` (200 OK)
+
+---
+
+## 📝 Session: 2026-12-12 — Multilingual Interface (Russian, Indonesian, Mandarin, Spanish)
+
+### 🎯 Objective
+Add first-class human-language interface support to Webisaurus for Russian, Indonesian, Chinese (Mandarin), and Spanish (plus English), with a persistent language switcher, without adding frameworks, build tools, or a backend.
+
+### 📂 Files Created / Modified
+- [`src/js/i18n.js`](file:///home/thirzq/webisaurus/src/js/i18n.js) — New zero-dependency i18n engine: 5 locales, 211 keyed strings, concept/category translation maps, locale detection, persistence, `<html lang>` updates, navbar switcher injection, declarative attribute translation.
+- [`src/js/app.js`](file:///home/thirzq/webisaurus/src/js/app.js) — Localized sidebar categories, concept cards, profile spec labels, semantic panel, copy/share feedback.
+- [`src/js/compare.js`](file:///home/thirzq/webisaurus/src/js/compare.js) — Localized concept select, language optgroups, slot tooltips, semantic cards, cross-link actions, share/no-snippet text.
+- [`src/js/learn.js`](file:///home/thirzq/webisaurus/src/js/learn.js) — Localized progress, mindset labels, empty-lesson state, practice feedback and confirmation dialogs.
+- [`src/js/translate.js`](file:///home/thirzq/webisaurus/src/js/translate.js) — Localized source/target labels, semantic analysis copy, copy/share feedback.
+- [`src/js/agent-ui.js`](file:///home/thirzq/webisaurus/src/js/agent-ui.js) — Localized provider badges, planning/retrieval status, tool execution feedback, errors.
+- [`src/js/command-palette.js`](file:///home/thirzq/webisaurus/src/js/command-palette.js) — Localized palette chrome, quick actions, category badges, concept titles, empty state.
+- [`src/js/intent-parser.js`](file:///home/thirzq/webisaurus/src/js/intent-parser.js) — Localized action chips for compare/learn/translate/explore/agent.
+- [`src/index.html`](file:///home/thirzq/webisaurus/src/index.html), [`src/compare.html`](file:///home/thirzq/webisaurus/src/compare.html), [`src/learn.html`](file:///home/thirzq/webisaurus/src/learn.html), [`src/translate.html`](file:///home/thirzq/webisaurus/src/translate.html), [`src/agent.html`](file:///home/thirzq/webisaurus/src/agent.html) — Added `data-i18n*` attributes to navigation, controls, placeholders, headings, and footers.
+- [`src/privacy.html`](file:///home/thirzq/webisaurus/src/privacy.html), [`src/terms.html`](file:///home/thirzq/webisaurus/src/terms.html) — Localized nav/footer/framing, switched theme loader to ES module and initialized i18n.
+- [`src/css/main.css`](file:///home/thirzq/webisaurus/src/css/main.css) — Added token-driven `.locale-switcher` styling and mobile wrapping.
+- [`src/sw.js`](file:///home/thirzq/webisaurus/src/sw.js) — Bumped cache to `webisaurus-static-v8`, pre-cached `js/i18n.js`.
+- [`.claude/CONTEXT.md`](file:///home/thirzq/webisaurus/.claude/CONTEXT.md), [`.claude/DECISIONS.md`](file:///home/thirzq/webisaurus/.claude/DECISIONS.md) — Added feature snapshot and ADR-010.
+
+### 💡 Key Decisions
+- Kept the entire implementation vanilla ES6 modules; no translation runtime, bundler, or backend.
+- Chose a flat keyed dictionary with per-locale values and English fallback to make completeness auditable.
+- Persisted the locale in `localStorage` and reloaded once on switch so dynamically rendered modules re-render consistently.
+- Localized UI chrome and taxonomy (concept/category names); left curated technical prose (snippet notes, profiles, agent synthesis) in English as source-of-truth reference content.
+- Used existing `--bg-*`, `--text-*`, `--border-*`, `--accent` tokens for the switcher to respect the anti-overdecoration and dual-theme rules.
+- Also fixed a duplicated script block at the end of `compare.html` that caused `compare.js` to execute twice.
+
+### 🧪 Verification & Status
+- ✅ `node --check` passed for every file in `src/js/` (0 syntax errors).
+- ✅ All 211 translation keys present in all 5 locales (scripted completeness check).
+- ✅ All `data-i18n*` attributes across the 7 HTML pages resolve to known keys (scripted check).
+- ✅ All HTML pages parse without structural errors (`html.parser`).
+- ⚠️ No headless browser available in this environment; visual/interaction verification (switcher rendering, RTL-free layout, theme parity) should be spot-checked in a browser.
+- ✅ Locale resolution: saved preference → `navigator.languages` → English; `<html lang>` updated on switch.
+
+### ⏭️ Next Recommended Steps
+1. Spot-check all 5 locales in a browser for text overflow in the compact navbar and mobile breakpoints.
+2. Add per-locale screenshots or a lightweight key-parity test to CI.
+3. Optionally localize curated reference prose (snippet notes/profile details) in a future data-content pass.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webisaurus — Code Comparator</title>
+  <title data-i18n="compare.title">Webisaurus — Code Comparator</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -22,19 +22,19 @@
     <div class="navbar-container">
       <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
       <nav class="navbar-nav">
-        <a href="index.html" class="nav-link">Explorer</a>
-        <a href="compare.html" class="nav-link active">Compare</a>
-        <a href="learn.html" class="nav-link">Learn</a>
-        <a href="translate.html" class="nav-link">Translate</a>
-        <a href="agent.html" class="nav-link">Agent</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.explorer">Explorer</a>
+        <a href="compare.html" class="nav-link active" data-i18n="nav.compare">Compare</a>
+        <a href="learn.html" class="nav-link" data-i18n="nav.learn">Learn</a>
+        <a href="translate.html" class="nav-link" data-i18n="nav.translate">Translate</a>
+        <a href="agent.html" class="nav-link" data-i18n="nav.agent">Agent</a>
       </nav>
       <div class="navbar-actions">
-        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
+        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette" data-i18n-aria-label="common.paletteOpen">
           <span>🔍</span>
-          <span>Search...</span>
+          <span data-i18n="common.search">Search...</span>
           <kbd class="palette-kbd">Ctrl K</kbd>
         </button>
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" data-i18n-aria-label="common.themeToggle">
           <span class="theme-icon">☀️</span>
         </button>
       </div>
@@ -44,15 +44,15 @@
   <main class="main-content">
     <div class="comparator-toolbar" id="comparator-toolbar">
       <div class="toolbar-group">
-        <label for="concept-select">Concept:</label>
+        <label for="concept-select" data-i18n="compare.concept">Concept:</label>
         <select id="concept-select" class="select-input">
           <!-- JS populates options -->
         </select>
       </div>
       <div class="toolbar-group">
-        <button id="add-slot-btn" class="btn btn-secondary">+ Add Language</button>
-        <button id="remove-slot-btn" class="btn btn-danger" style="display:none;">- Remove</button>
-        <button id="share-compare-btn" class="action-btn" title="Copy shareable link to this comparison">🔗 Share</button>
+        <button id="add-slot-btn" class="btn btn-secondary" data-i18n="common.addLanguage">+ Add Language</button>
+        <button id="remove-slot-btn" class="btn btn-danger" style="display:none;" data-i18n="common.remove">- Remove</button>
+        <button id="share-compare-btn" class="action-btn" title="Copy shareable link to this comparison" data-i18n-title="compare.shareTitle" data-i18n="common.share">🔗 Share</button>
       </div>
     </div>
     <div class="slots-grid slots-2" id="slots-grid">
@@ -61,9 +61,9 @@
         <div class="slot-header">
           <select class="slot-lang-select" data-slot="1"></select>
           <div class="slot-actions">
-            <a href="#" class="explore-btn" data-slot="1" title="Open full reference in Explorer">↗ Explore</a>
-            <button class="swap-btn" data-swap="1-2" title="Swap with Slot 2">⇄ Swap</button>
-            <button class="copy-btn slot-copy" data-slot="1" aria-label="Copy code">📋</button>
+            <a href="#" class="explore-btn" data-slot="1" title="Open full reference in Explorer" data-i18n-title="compare.exploreTitle" data-i18n="common.explore">↗ Explore</a>
+            <button class="swap-btn" data-swap="1-2" title="Swap with Slot 2" data-i18n="common.swap">⇄ Swap</button>
+            <button class="copy-btn slot-copy" data-slot="1" aria-label="Copy code" data-i18n-aria-label="compare.copyAria">📋</button>
           </div>
         </div>
         <div class="slot-body">
@@ -78,9 +78,9 @@
         <div class="slot-header">
           <select class="slot-lang-select" data-slot="2"></select>
           <div class="slot-actions">
-            <a href="#" class="explore-btn" data-slot="2" title="Open full reference in Explorer">↗ Explore</a>
-            <button class="swap-btn" data-swap="2-1" title="Swap with Slot 1">⇄ Swap</button>
-            <button class="copy-btn slot-copy" data-slot="2" aria-label="Copy code">📋</button>
+            <a href="#" class="explore-btn" data-slot="2" title="Open full reference in Explorer" data-i18n-title="compare.exploreTitle" data-i18n="common.explore">↗ Explore</a>
+            <button class="swap-btn" data-swap="2-1" title="Swap with Slot 1" data-i18n="common.swap">⇄ Swap</button>
+            <button class="copy-btn slot-copy" data-slot="2" aria-label="Copy code" data-i18n-aria-label="compare.copyAria">📋</button>
           </div>
         </div>
         <div class="slot-body">
@@ -95,9 +95,9 @@
         <div class="slot-header">
           <select class="slot-lang-select" data-slot="3"></select>
           <div class="slot-actions">
-            <a href="#" class="explore-btn" data-slot="3" title="Open full reference in Explorer">↗ Explore</a>
-            <button class="swap-btn" data-swap="3-1" title="Swap with Slot 1">⇄ Swap</button>
-            <button class="copy-btn slot-copy" data-slot="3" aria-label="Copy code">📋</button>
+            <a href="#" class="explore-btn" data-slot="3" title="Open full reference in Explorer" data-i18n-title="compare.exploreTitle" data-i18n="common.explore">↗ Explore</a>
+            <button class="swap-btn" data-swap="3-1" title="Swap with Slot 1" data-i18n="common.swap">⇄ Swap</button>
+            <button class="copy-btn slot-copy" data-slot="3" aria-label="Copy code" data-i18n-aria-label="compare.copyAria">📋</button>
           </div>
         </div>
         <div class="slot-body">
@@ -112,8 +112,8 @@
     <!-- Semantic Model & Tradeoffs Panel (PRD Section 9 & 10) -->
     <div class="semantic-compare-panel" id="semantic-compare-panel" style="margin-top: 24px;">
       <div class="semantic-panel-header">
-        <h2 style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;">🧠 Semantic Comparison & Under-the-Hood Model</h2>
-        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        <h2 style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 4px;" data-i18n="compare.semanticTitle">🧠 Semantic Comparison &amp; Under-the-Hood Model</h2>
+        <p style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="compare.semanticDesc">
           Architectural paradigms, canonical idioms, and common pitfalls for this concept across compared languages.
         </p>
       </div>
@@ -127,15 +127,18 @@
   </main>
   
   <footer class="footer">
-    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p><span data-i18n="footer.tagline">Webisaurus — Polyglot Syntax Reference</span> &bull;
+      <span data-i18n="footer.eduPrefix">This project is under</span>
+      <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a>
+      <span data-i18n="footer.eduSuffix">for educational purposes.</span></p>
     <p style="font-size: 0.85rem; margin-top: 8px;">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
-      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
-      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
-      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
-      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
-      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
-      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.explorer">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.compare">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.learn">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.translate">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.agent">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.privacy">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.terms">Terms of Service</a>
     </p>
   </footer>
   
@@ -154,8 +157,5 @@
   
   <script src="js/vendor/prism.min.js?v=20260907-v7" data-manual></script>
   <script type="module" src="js/compare.js?v=20260907-v7"></script>
-</body>
-</html>
-  <script type="module" src="js/compare.js?v=20260907-v6"></script>
 </body>
 </html>

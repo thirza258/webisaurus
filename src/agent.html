@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webisaurus — AI Language Intelligence Agent</title>
+  <title data-i18n="agent.title">Webisaurus — AI Language Intelligence Agent</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -21,19 +21,19 @@
     <div class="navbar-container">
       <a class="navbar-brand" href="index.html">🦕 Webisaurus</a>
       <nav class="navbar-nav">
-        <a href="index.html" class="nav-link">Explorer</a>
-        <a href="compare.html" class="nav-link">Compare</a>
-        <a href="learn.html" class="nav-link">Learn</a>
-        <a href="translate.html" class="nav-link">Translate</a>
-        <a href="agent.html" class="nav-link active">Agent</a>
+        <a href="index.html" class="nav-link" data-i18n="nav.explorer">Explorer</a>
+        <a href="compare.html" class="nav-link" data-i18n="nav.compare">Compare</a>
+        <a href="learn.html" class="nav-link" data-i18n="nav.learn">Learn</a>
+        <a href="translate.html" class="nav-link" data-i18n="nav.translate">Translate</a>
+        <a href="agent.html" class="nav-link active" data-i18n="nav.agent">Agent</a>
       </nav>
       <div class="navbar-actions">
-        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette">
+        <button id="palette-trigger" class="palette-trigger-btn" aria-label="Open command palette" data-i18n-aria-label="common.paletteOpen">
           <span>🔍</span>
-          <span>Search...</span>
+          <span data-i18n="common.search">Search...</span>
           <kbd class="palette-kbd">Ctrl K</kbd>
         </button>
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" data-i18n-aria-label="common.themeToggle">
           <span class="theme-icon">☀️</span>
         </button>
       </div>
@@ -45,22 +45,22 @@
       <!-- Agent Console Header -->
       <div class="agent-console-header">
         <div class="agent-title-row">
-          <h1 style="font-size: 1.35rem; color: var(--text-primary);">✨ Webisaurus Intelligence Agent</h1>
-          <span class="agent-mode-badge" id="agent-provider-badge">Deterministic Grounded Mode</span>
+          <h1 style="font-size: 1.35rem; color: var(--text-primary);" data-i18n="agent.heading">✨ Webisaurus Intelligence Agent</h1>
+          <span class="agent-mode-badge" id="agent-provider-badge" data-i18n="agent.groundedMode">Deterministic Grounded Mode</span>
         </div>
-        <button id="agent-settings-btn" class="action-btn" title="Configure Agent engine or API keys">⚙ Engine Settings</button>
+        <button id="agent-settings-btn" class="action-btn" title="Configure Agent engine or API keys" data-i18n-title="agent.settingsTitle" data-i18n="agent.settings">⚙ Engine Settings</button>
       </div>
 
       <!-- Agent Feed -->
       <div class="agent-feed" id="agent-feed">
         <div class="agent-message assistant">
-          <p><strong>Welcome to Webisaurus Agent Mode.</strong></p>
-          <p style="margin-top: 6px; color: var(--text-secondary);">
+          <p><strong data-i18n="agent.welcomeTitle">Welcome to Webisaurus Agent Mode.</strong></p>
+          <p style="margin-top: 6px; color: var(--text-secondary);" data-i18n="agent.welcomeBody">
             Ask questions about programming languages, compare concepts semantically, plan migrations, or translate code.
             Responses are grounded deterministically in Webisaurus' verified language database with authoritative citations.
           </p>
           <div style="margin-top: 14px; font-size: 0.85rem; color: var(--text-muted);">
-            Quick examples:
+            <span data-i18n="agent.quickExamples">Quick examples:</span>
             <ul style="margin: 6px 0 0 20px; line-height: 1.6;">
               <li><code style="font-family: var(--font-code);">Compare Rust and Go for backend APIs</code></li>
               <li><code style="font-family: var(--font-code);">How does error handling in Rust differ from Python?</code></li>
@@ -82,8 +82,8 @@
           <button class="agent-cmd-chip" data-cmd="/migrate python to go">/migrate</button>
         </div>
         <form class="agent-form" id="agent-form">
-          <input type="text" id="agent-input" class="agent-input" placeholder="Ask about programming languages, compare concepts, or type a slash command..." autocomplete="off">
-          <button type="submit" class="agent-submit-btn">Ask Agent</button>
+          <input type="text" id="agent-input" class="agent-input" placeholder="Ask about programming languages, compare concepts, or type a slash command..." autocomplete="off" data-i18n-placeholder="agent.inputPlaceholder">
+          <button type="submit" class="agent-submit-btn" data-i18n="agent.ask">Ask Agent</button>
         </form>
       </div>
     </div>
@@ -92,15 +92,15 @@
   <!-- Settings Modal -->
   <div class="agent-settings-overlay" id="settings-overlay">
     <div class="agent-settings-modal">
-      <h2 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 12px;">Agent Engine Settings</h2>
-      <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px;">
+      <h2 style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 12px;" data-i18n="agent.settingsTitle">Agent Engine Settings</h2>
+      <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="agent.settingsDesc">
         Webisaurus Agent is 100% zero-backend and runs offline using deterministic tool reasoning. You may optionally connect your own LLM provider for conversational synthesis.
       </p>
 
       <div style="margin-bottom: 14px;">
-        <label for="provider-select" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;">Reasoning Provider:</label>
+        <label for="provider-select" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;" data-i18n="agent.provider">Reasoning Provider:</label>
         <select id="provider-select" class="learn-select" style="width: 100%;">
-          <option value="deterministic">Deterministic Grounded Engine (Offline / Zero-Backend)</option>
+          <option value="deterministic" data-i18n="agent.deterministic">Deterministic Grounded Engine (Offline / Zero-Backend)</option>
           <option value="openai">OpenAI (BYOK)</option>
           <option value="gemini">Google Gemini (BYOK)</option>
           <option value="ollama">Local Ollama (Zero Cloud)</option>
@@ -108,32 +108,35 @@
       </div>
 
       <div id="api-key-group" style="margin-bottom: 14px; display: none;">
-        <label for="api-key-input" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;">API Key:</label>
+        <label for="api-key-input" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;" data-i18n="agent.apiKey">API Key:</label>
         <input type="password" id="api-key-input" class="sidebar-search-input" placeholder="sk-..." style="width: 100%;">
       </div>
 
       <div id="ollama-url-group" style="margin-bottom: 16px; display: none;">
-        <label for="ollama-url-input" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;">Ollama Endpoint:</label>
+        <label for="ollama-url-input" style="display:block; font-size: 0.84rem; font-weight:600; margin-bottom: 4px;" data-i18n="agent.ollamaEndpoint">Ollama Endpoint:</label>
         <input type="text" id="ollama-url-input" class="sidebar-search-input" value="http://localhost:11434" style="width: 100%;">
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 8px;">
-        <button id="settings-cancel-btn" class="action-btn">Cancel</button>
-        <button id="settings-save-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);">Save Settings</button>
+        <button id="settings-cancel-btn" class="action-btn" data-i18n="agent.cancel">Cancel</button>
+        <button id="settings-save-btn" class="btn" style="background: var(--accent); color: var(--bg-primary);" data-i18n="agent.save">Save Settings</button>
       </div>
     </div>
   </div>
 
   <footer class="footer">
-    <p>Webisaurus — Polyglot Syntax Reference &bull; This project is under <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a> for educational purposes.</p>
+    <p><span data-i18n="footer.tagline">Webisaurus — Polyglot Syntax Reference</span> &bull;
+      <span data-i18n="footer.eduPrefix">This project is under</span>
+      <a href="https://nevatal.id" style="color: inherit; text-decoration: underline;" target="_blank" rel="noopener noreferrer">nevatal.id</a>
+      <span data-i18n="footer.eduSuffix">for educational purposes.</span></p>
     <p style="font-size: 0.85rem; margin-top: 8px;">
-      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;">Explorer</a> &bull;
-      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;">Compare</a> &bull;
-      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;">Learn</a> &bull;
-      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;">Translate</a> &bull;
-      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;">Agent</a> &bull;
-      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;">Privacy Policy</a> &bull;
-      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;">Terms of Service</a>
+      <a href="index.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.explorer">Explorer</a> &bull;
+      <a href="compare.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.compare">Compare</a> &bull;
+      <a href="learn.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.learn">Learn</a> &bull;
+      <a href="translate.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.translate">Translate</a> &bull;
+      <a href="agent.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="nav.agent">Agent</a> &bull;
+      <a href="privacy.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.privacy">Privacy Policy</a> &bull;
+      <a href="terms.html" style="color: var(--text-muted); text-decoration: underline;" data-i18n="footer.terms">Terms of Service</a>
     </p>
   </footer>
 

@@ -1,7 +1,10 @@
 import { initTheme } from './theme.js';
+import { initI18n, t } from './i18n.js';
 import { loadRegistry, loadConcepts, loadSemanticKnowledge, registerServiceWorker, getPrismLanguage } from './data-loader.js';
 import { getLearningPath } from './agent-tools.js';
 import { initCommandPalette } from './command-palette.js';
+
+initI18n();
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
@@ -59,8 +62,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       tabBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      Object.entries(tabContents).forEach(([t, el]) => {
-        if (el) el.style.display = t === tab ? '' : 'none';
+      Object.entries(tabContents).forEach(([tabName, el]) => {
+        if (el) el.style.display = tabName === tab ? '' : 'none';
       });
     });
   });
@@ -70,8 +73,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     shareBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        shareBtn.textContent = '✓ Copied Link!';
-        setTimeout(() => shareBtn.textContent = '🔗 Share Path', 1800);
+        shareBtn.textContent = t('common.copiedLink');
+        setTimeout(() => shareBtn.textContent = t('learn.sharePath'), 1800);
       } catch (e) {}
     });
   }
@@ -106,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       completed = Object.keys(stored).length;
     } catch (e) {}
     const total = (activePath?.lessons?.length || 0) + (activePath?.practice_exercises?.length || 0);
-    progressSummary.textContent = `📊 ${completed}/${total} completed`;
+    progressSummary.textContent = t('learn.completed', { completed, total });
   }
 
   function markProgress(id) {
@@ -139,11 +142,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="mental-card-title">${m.concept}</div>
           <div class="mindset-row">
             <div class="mindset-item source">
-              <div class="mindset-label">${currentFrom.toUpperCase()} Mindset</div>
+              <div class="mindset-label">${t('learn.mindset', { lang: currentFrom.toUpperCase() })}</div>
               <div>${m.python_mindset || m.source_mindset || 'Implicit/Dynamic abstraction'}</div>
             </div>
             <div class="mindset-item target">
-              <div class="mindset-label">${currentTo.toUpperCase()} Mindset</div>
+              <div class="mindset-label">${t('learn.mindset', { lang: currentTo.toUpperCase() })}</div>
               <div>${m.go_mindset || m.rust_mindset || m.target_mindset || 'Explicit/Static abstraction'}</div>
             </div>
           </div>
@@ -181,7 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     sidebar.innerHTML = '';
 
     if (lessons.length === 0) {
-      sidebar.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">No detailed lessons authored for this pair yet. Explore the comparator or ask the Agent!</p>';
+      sidebar.innerHTML = `<p style="color:var(--text-muted);font-size:0.85rem;">${t('learn.noLessons')}</p>`;
       renderActiveLesson(null);
       return;
     }
@@ -215,11 +218,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const markBtn = document.querySelector('#mark-understood-btn');
 
     if (!lesson) {
-      if (titleEl) titleEl.textContent = 'Custom Pair Comparison';
-      if (summaryEl) summaryEl.textContent = `Compare ${currentFrom} and ${currentTo} syntax side-by-side.`;
-      if (codeSource) codeSource.textContent = '// See Multi-Language Comparator for full syntax';
-      if (codeTarget) codeTarget.textContent = '// See Multi-Language Comparator for full syntax';
-      if (explanationEl) explanationEl.textContent = 'Use the Compare tab to inspect all 24 concepts side by side.';
+      if (titleEl) titleEl.textContent = t('learn.customPair');
+      if (summaryEl) summaryEl.textContent = t('learn.compareSyntax', { from: currentFrom, to: currentTo });
+      if (codeSource) codeSource.textContent = t('learn.seeComparator');
+      if (codeTarget) codeTarget.textContent = t('learn.seeComparator');
+      if (explanationEl) explanationEl.textContent = t('learn.useCompare');
       return;
     }
 
@@ -247,8 +250,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (markBtn) {
       markBtn.onclick = () => {
         markProgress(lesson.id);
-        markBtn.textContent = '✓ Completed!';
-        setTimeout(() => markBtn.textContent = '✓ Mark Understood', 1500);
+        markBtn.textContent = t('learn.completedBtn');
+        setTimeout(() => markBtn.textContent = t('learn.markUnderstood'), 1500);
       };
     }
 
@@ -278,14 +281,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const resetBtn = document.querySelector('#practice-reset-btn');
 
     if (exercises.length === 0) {
-      if (titleEl) titleEl.textContent = 'Practice Challenge';
-      if (instructionEl) instructionEl.textContent = `Write a function in ${currentTo.toUpperCase()} and test its syntax and idiomaticity.`;
+      if (titleEl) titleEl.textContent = t('learn.practiceChallenge');
+      if (instructionEl) instructionEl.textContent = t('learn.writeFunction', { lang: currentTo.toUpperCase() });
       if (editor) editor.value = `// Write idiomatic ${currentTo} here\n`;
       return;
     }
 
     const ex = exercises[activeExerciseIndex];
-    if (titleEl) titleEl.textContent = `Challenge: ${ex.title}`;
+    if (titleEl) titleEl.textContent = t('learn.challengeTitle', { title: ex.title });
     if (instructionEl) instructionEl.textContent = ex.instruction;
     if (editor) editor.value = ex.starter_code;
     if (feedbackEl) feedbackEl.style.display = 'none';
@@ -301,11 +304,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (ratio > 0.4 || code.length > 20 && !code.includes('TODO')) {
           feedbackEl.className = 'practice-feedback success';
-          feedbackEl.innerHTML = `<strong>✓ Great job!</strong> Your implementation matches the core idiomatic structure.`;
+          feedbackEl.innerHTML = `<strong>${t('learn.greatJob')}</strong>`;
           markProgress(ex.id);
         } else {
           feedbackEl.className = 'practice-feedback hint';
-          feedbackEl.innerHTML = `<strong>Not quite there yet:</strong> Make sure you have resolved all TODOs and applied proper ${currentTo.toUpperCase()} idioms. Check the hint if you need guidance!`;
+          feedbackEl.innerHTML = `<strong>${t('learn.notQuite', { lang: currentTo.toUpperCase() })}</strong>`;
         }
       };
     }
@@ -313,16 +316,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (hintBtn) {
       hintBtn.onclick = () => {
         feedbackEl.className = 'practice-feedback hint';
-        feedbackEl.innerHTML = `<strong>💡 Hint:</strong> ${ex.hint || 'Review the lesson above for syntax cues.'}`;
+        feedbackEl.innerHTML = `<strong>${t('learn.hint')}</strong> ${ex.hint || 'Review the lesson above for syntax cues.'}`;
       };
     }
 
     if (solutionBtn) {
       solutionBtn.onclick = () => {
-        if (confirm('Reveal the canonical solution in the editor?')) {
+        if (confirm(t('learn.confirmReveal'))) {
           editor.value = ex.solution;
           feedbackEl.className = 'practice-feedback hint';
-          feedbackEl.innerHTML = `<strong>Canonical Solution Revealed.</strong> Examine the structure and idioms.`;
+          feedbackEl.innerHTML = `<strong>${t('learn.canonicalRevealed')}</strong>`;
         }
       };
     }

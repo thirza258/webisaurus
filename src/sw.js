@@ -1,5 +1,5 @@
 // Webisaurus Service Worker — Offline Cache & Instant Load
-const CACHE_NAME = 'webisaurus-static-v7';
+const CACHE_NAME = 'webisaurus-static-v8';
 
 const STATIC_ASSETS = [
   './',
@@ -19,6 +19,7 @@ const STATIC_ASSETS = [
   './css/translate.css?v=20260907-v7',
   './css/agent.css?v=20260907-v7',
   './js/theme.js',
+  './js/i18n.js',
   './js/data-loader.js',
   './js/app.js?v=20260907-v7',
   './js/compare.js?v=20260907-v7',
