@@ -2,7 +2,16 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Webisaurus",
-    "identifier": "did:web:c.nevatal.id"
+    "identifier": "did:web:c.nevatal.id",
+    "url": "https://c.nevatal.id/",
+    "description": "Programming language intelligence platform covering 140 languages with architectural profiles, semantic comparison, code translation, migration planning, and progressive learning.",
+    "languages": ["en", "ru", "id", "zh", "es"],
+    "localization": {
+      "default": "en",
+      "urlParameter": "locale",
+      "urlTemplate": "https://c.nevatal.id/{page}?locale={locale}",
+      "navigatorAutoDetect": true
+    }
   },
   "entries": [
     {
@@ -10,9 +19,14 @@
       "displayName": "Webisaurus API",
       "type": "application/json",
       "url": "https://c.nevatal.id/sitemap.xml",
+      "inLanguage": ["en", "ru", "id", "zh", "es"],
       "representativeQueries": [
         "what does Webisaurus do",
-        "get data from Webisaurus"
+        "get data from Webisaurus",
+        "чем полезен Webisaurus",
+        "apa itu Webisaurus",
+        "Webisaurus 是什么",
+        "qué es Webisaurus"
       ]
     },
     {
@@ -20,8 +34,34 @@
       "displayName": "Webisaurus MCP Server",
       "type": "application/mcp-server-card+json",
       "url": "https://c.nevatal.id/.well-known/mcp/server-card.json",
+      "inLanguage": ["en"],
       "representativeQueries": [
         "query Webisaurus"
+      ]
+    },
+    {
+      "identifier": "urn:air:c.nevatal.id:guide:llms",
+      "displayName": "Webisaurus LLM Guide",
+      "type": "text/markdown",
+      "url": "https://c.nevatal.id/llms.txt",
+      "inLanguage": ["en"],
+      "representativeQueries": [
+        "how to use Webisaurus data",
+        "Webisaurus endpoints and languages"
+      ]
+    },
+    {
+      "identifier": "urn:air:c.nevatal.id:agent:card",
+      "displayName": "Webisaurus Intelligence Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://c.nevatal.id/.well-known/agent-card.json",
+      "inLanguage": ["en", "ru", "id", "zh", "es"],
+      "representativeQueries": [
+        "compare Python and Go error handling",
+        "перевести код с Python на Go",
+        "bandingkan Rust dan C++",
+        "比较 TypeScript 和 Kotlin",
+        "aprender Go desde Python"
       ]
     }
   ]

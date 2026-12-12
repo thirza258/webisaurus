@@ -6,8 +6,15 @@
     "name": "Nevatal",
     "url": "https://c.nevatal.id"
   },
-  "version": "2.0.0",
+  "version": "2.0.1",
   "protocolVersion": "0.3.0",
+  "supportedLanguages": ["en", "ru", "id", "zh", "es"],
+  "localization": {
+    "default": "en",
+    "urlParameter": "locale",
+    "urlTemplate": "https://c.nevatal.id/agent.html?locale={locale}",
+    "note": "Interface chrome is localized into all supported languages. Deterministic tool output and reference prose remain in English."
+  },
   "preferredTransport": "JSONRPC",
   "supportedInterfaces": [
     {

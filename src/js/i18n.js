@@ -16,6 +16,57 @@ const STORAGE_KEY = 'webisaurus-locale';
 
 // Each key maps to all supported locales. English is the canonical fallback.
 const DICT = {
+  // SEO / AISEO meta descriptions (kept short enough for search snippets)
+  'meta.indexDescription': {
+    en: 'Compare syntax across 140 programming languages and 24 core concepts. Architectural profiles, semantic comparison, code translation, and learning in one offline-first tool.',
+    ru: 'Сравнивайте синтаксис 140 языков программирования и 24 ключевых концепций. Архитектурные профили, семантическое сравнение, перевод кода и обучение в одном офлайн-инструменте.',
+    id: 'Bandingkan sintaks 140 bahasa pemrograman dan 24 konsep inti. Profil arsitektur, perbandingan semantik, terjemahan kode, dan pembelajaran dalam satu alat luring.',
+    zh: '比较 140 种编程语言与 24 个核心概念。架构剖析、语义比较、代码翻译与学习，尽在一个离线优先的工具中。',
+    es: 'Compara la sintaxis de 140 lenguajes de programación y 24 conceptos clave. Perfiles de arquitectura, comparación semántica, traducción de código y aprendizaje en una sola herramienta offline.'
+  },
+  'meta.compareDescription': {
+    en: 'Compare programming languages side by side: semantic models, type systems, memory, error handling, idioms, and common pitfalls across 2-3 languages.',
+    ru: 'Сравнивайте языки программирования бок о бок: семантические модели, системы типов, память, обработку ошибок, идиомы и типичные ловушки для 2–3 языков.',
+    id: 'Bandingkan bahasa pemrograman berdampingan: model semantik, sistem tipe, memori, penanganan kesalahan, idiom, dan jebakan umum di 2-3 bahasa.',
+    zh: '并排比较编程语言：语义模型、类型系统、内存、错误处理、惯用法与常见陷阱，支持 2-3 种语言。',
+    es: 'Compara lenguajes de programación lado a lado: modelos semánticos, sistemas de tipos, memoria, manejo de errores, idiomas y trampas comunes en 2-3 lenguajes.'
+  },
+  'meta.learnDescription': {
+    en: 'Learn a new programming language from one you already know. Progressive curricula, mental-model bridges, and interactive practice challenges.',
+    ru: 'Изучайте новый язык программирования, опираясь на уже известный. Поэтапные программы, мосты между моделями мышления и интерактивные упражнения.',
+    id: 'Pelajari bahasa pemrograman baru dari bahasa yang sudah Anda kuasai. Kurikulum progresif, jembatan pola pikir, dan latihan interaktif.',
+    zh: '以已掌握的语言为基础学习新编程语言。渐进式课程、思维模型迁移与交互式练习。',
+    es: 'Aprende un nuevo lenguaje de programación a partir de uno que ya conoces. Currículos progresivos, puentes de modelos mentales y ejercicios interactivos.'
+  },
+  'meta.translateDescription': {
+    en: 'Translate code idiomatically between programming languages and generate phased, risk-minimized project migration plans.',
+    ru: 'Идиоматически переводите код между языками программирования и создавайте поэтапные планы миграции проектов с минимизацией рисков.',
+    id: 'Terjemahkan kode secara idiomatis antar bahasa pemrograman dan buat rencana migrasi proyek bertahap dengan risiko minimal.',
+    zh: '在编程语言之间进行符合惯用法的代码翻译，并生成分阶段、低风险的项目迁移计划。',
+    es: 'Traduce código de forma idiomática entre lenguajes de programación y genera planes de migración por fases con riesgos minimizados.'
+  },
+  'meta.agentDescription': {
+    en: 'Ask a grounded AI agent about programming languages. Deterministic, citation-backed answers for comparison, migration, and learning.',
+    ru: 'Спросите ИИ-агента о языках программирования. Детерминированные ответы со ссылками для сравнения, миграции и обучения.',
+    id: 'Tanyakan kepada agen AI tentang bahasa pemrograman. Jawaban deterministik dengan sitasi untuk perbandingan, migrasi, dan pembelajaran.',
+    zh: '向有据可依的 AI 代理咨询编程语言问题。为比较、迁移和学习提供确定性强、附引用的答案。',
+    es: 'Pregunta a un agente de IA sobre lenguajes de programación. Respuestas deterministas con citas para comparación, migración y aprendizaje.'
+  },
+  'meta.privacyDescription': {
+    en: 'Privacy Policy for Webisaurus. Learn how our fully self-hosted programming language reference protects your privacy with zero tracking.',
+    ru: 'Политика конфиденциальности Webisaurus. Узнайте, как наш полностью автономный справочник языков программирования защищает вашу конфиденциальность без отслеживания.',
+    id: 'Kebijakan Privasi Webisaurus. Pelajari bagaimana referensi bahasa pemrograman yang sepenuhnya mandiri ini melindungi privasi Anda tanpa pelacakan.',
+    zh: 'Webisaurus 隐私政策。了解我们完全自托管的编程语言参考如何在不追踪的情况下保护您的隐私。',
+    es: 'Política de privacidad de Webisaurus. Descubre cómo nuestra referencia de lenguajes totalmente autoalojada protege tu privacidad sin rastreo.'
+  },
+  'meta.termsDescription': {
+    en: 'Terms of Service for Webisaurus. Educational resource usage terms and disclaimer for our self-hosted programming syntax comparator.',
+    ru: 'Условия использования Webisaurus. Условия образовательного использования и отказ от ответственности для нашего автономного компаратора синтаксиса.',
+    id: 'Ketentuan Layanan Webisaurus. Ketentuan penggunaan sumber daya edukasi dan penafian untuk pembanding sintaks pemrograman mandiri kami.',
+    zh: 'Webisaurus 服务条款。我们自托管的编程语法比较器的教育用途条款与免责声明。',
+    es: 'Términos de servicio de Webisaurus. Condiciones de uso educativo y descargo de responsabilidad de nuestro comparador de sintaxis autoalojado.'
+  },
+
   // Navigation
   'nav.explorer': { en: 'Explorer', ru: 'Обозреватель', id: 'Penjelajah', zh: '浏览器', es: 'Explorador' },
   'nav.compare': { en: 'Compare', ru: 'Сравнение', id: 'Bandingkan', zh: '比较', es: 'Comparar' },
@@ -375,7 +426,32 @@ function normalizeLocale(candidate) {
   return null;
 }
 
+function readLocaleFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return normalizeLocale(params.get('locale'));
+  } catch (e) {
+    return null;
+  }
+}
+
+function syncLocaleToUrl(locale) {
+  try {
+    const url = new URL(window.location.href);
+    if (locale === 'en') {
+      url.searchParams.delete('locale');
+    } else {
+      url.searchParams.set('locale', locale);
+    }
+    window.history.replaceState(null, '', url.toString());
+  } catch (e) {}
+}
+
 function detectLocale() {
+  // Explicit ?locale= wins so each language has a stable, crawlable URL.
+  const fromUrl = readLocaleFromUrl();
+  if (fromUrl) return fromUrl;
+
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     const normalized = normalizeLocale(saved);
@@ -405,11 +481,15 @@ export function setLocale(locale, { persist = true, reload = false } = {}) {
     try { localStorage.setItem(STORAGE_KEY, normalized); } catch (e) {}
   }
 
+  // Keep the address bar shareable/indexable with the active language.
+  syncLocaleToUrl(normalized);
+
   const htmlLang = LOCALE_META[normalized]?.htmlLang || normalized;
   document.documentElement.setAttribute('lang', htmlLang);
   document.documentElement.setAttribute('dir', 'ltr');
 
   applyTranslations();
+  updateSeoLocale(normalized);
 
   if (reload) {
     window.location.reload();
@@ -463,6 +543,37 @@ function applyTranslations(root = document) {
   root.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
     el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
   });
+
+  root.querySelectorAll('[data-i18n-content]').forEach((el) => {
+    el.setAttribute('content', t(el.getAttribute('data-i18n-content')));
+  });
+}
+
+const OG_LOCALES = { en: 'en_US', ru: 'ru_RU', id: 'id_ID', zh: 'zh_CN', es: 'es_ES' };
+
+// Keep canonical + Open Graph locale in sync with the active interface language.
+function updateSeoLocale(locale) {
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) return;
+  try {
+    const url = new URL(canonical.getAttribute('href'));
+    if (locale === 'en') {
+      url.searchParams.delete('locale');
+    } else {
+      url.searchParams.set('locale', locale);
+    }
+    canonical.setAttribute('href', url.toString());
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', url.toString());
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute('content', OG_LOCALES[locale] || 'en_US');
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', document.title);
+    if (twTitle) twTitle.setAttribute('content', document.title);
+  } catch (e) {}
 }
 
 function injectLocaleSwitcher() {
@@ -514,6 +625,7 @@ export function initI18n() {
   document.documentElement.setAttribute('dir', 'ltr');
 
   applyTranslations();
+  updateSeoLocale(currentLocale);
   injectLocaleSwitcher();
 
   if (!initialized) {

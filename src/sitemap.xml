@@ -1,39 +1,82 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://c.nevatal.id/</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/compare.html</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/compare.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/compare.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/compare.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/compare.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/compare.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/compare.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/learn.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/learn.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/learn.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/learn.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/learn.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/learn.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/learn.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/translate.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/translate.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/translate.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/translate.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/translate.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/translate.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/translate.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/agent.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/agent.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/agent.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/agent.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/agent.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/agent.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/agent.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/privacy.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/privacy.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/privacy.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/privacy.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/privacy.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/privacy.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/terms.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://c.nevatal.id/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://c.nevatal.id/terms.html?locale=ru"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://c.nevatal.id/terms.html?locale=id"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://c.nevatal.id/terms.html?locale=zh"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://c.nevatal.id/terms.html?locale=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://c.nevatal.id/terms.html"/>
   </url>
   <url>
     <loc>https://c.nevatal.id/?lang=actionscript</loc>

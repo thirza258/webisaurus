@@ -522,3 +522,41 @@ Add first-class human-language interface support to Webisaurus for Russian, Indo
 1. Spot-check all 5 locales in a browser for text overflow in the compact navbar and mobile breakpoints.
 2. Add per-locale screenshots or a lightweight key-parity test to CI.
 3. Optionally localize curated reference prose (snippet notes/profile details) in a future data-content pass.
+
+---
+
+## 📝 Session: 2026-12-12 — Multilingual SEO & AISEO Integration
+
+### 🎯 Objective
+Make the five-language interface discoverable by search engines and AI answer engines, and make `?locale=` an indexable language selector.
+
+### 📂 Files Created / Modified
+- [`src/js/i18n.js`](file:///home/thirzq/webisaurus/src/js/i18n.js) — `?locale=` takes precedence over storage/navigator; switcher syncs the URL; added localized meta-description keys, `data-i18n-content` support, and runtime canonical / Open Graph locale updates.
+- [`src/index.html`](file:///home/thirzq/webisaurus/src/index.html), [`src/compare.html`](file:///home/thirzq/webisaurus/src/compare.html), [`src/learn.html`](file:///home/thirzq/webisaurus/src/learn.html), [`src/translate.html`](file:///home/thirzq/webisaurus/src/translate.html), [`src/agent.html`](file:///home/thirzq/webisaurus/src/agent.html), [`src/privacy.html`](file:///home/thirzq/webisaurus/src/privacy.html), [`src/terms.html`](file:///home/thirzq/webisaurus/src/terms.html) — Added localized description, keywords, robots, canonical, Open Graph, Twitter Card, `hreflang` alternates, Markdown alternate, and JSON-LD.
+- [`src/sitemap.xml`](file:///home/thirzq/webisaurus/src/sitemap.xml) — Added `xhtml` namespace and 6 alternates to each core route; refreshed core `lastmod`.
+- [`src/llms.txt`](file:///home/thirzq/webisaurus/src/llms.txt) — Documented locale URLs and structured content; added AI catalog link.
+- [`src/robots.txt`](file:///home/thirzq/webisaurus/src/robots.txt) — Explicit allowances for major AI crawlers plus LLM/catalog/agent-card pointers.
+- [`src/.well-known/ai-catalog.json`](file:///home/thirzq/webisaurus/src/.well-known/ai-catalog.json) — Added host languages/localization, LLM guide and agent-card entries, multilingual representative queries.
+- [`src/.well-known/agent-card.json`](file:///home/thirzq/webisaurus/src/.well-known/agent-card.json) — Added `supportedLanguages` and localization metadata; version bumped to 2.0.1.
+- [`src/manifest.json`](file:///home/thirzq/webisaurus/src/manifest.json) — Added `lang` and `dir`.
+- [`src/sw.js`](file:///home/thirzq/webisaurus/src/sw.js) — Cache bumped to `webisaurus-static-v9`; pre-caches legal pages, sitemap, robots, and llms.txt.
+- [`.claude/CONTEXT.md`](file:///home/thirzq/webisaurus/.claude/CONTEXT.md), [`.claude/DECISIONS.md`](file:///home/thirzq/webisaurus/.claude/DECISIONS.md) — Feature snapshot and ADR-011.
+
+### 💡 Key Decisions
+- Used `?locale=<code>` (not `?lang=`) so UI language never collides with the existing `?lang=<programming-language>` explorer parameter.
+- Kept English canonical URLs clean; non-English canonicals carry `?locale=`, with `x-default` pointing at English.
+- Emitted JSON-LD statically (no build step) and kept `inLanguage`/`availableLanguage` arrays listing all five locales.
+- Left `robots.txt` permissive for AI (`Content-Signal: ai-train=yes`) while adding explicit crawler allowances for answer engines.
+
+### 🧪 Verification & Status
+- ✅ All 7 pages have exactly one meta description matching the i18n dictionary; canonical, `hreflang` set, and JSON-LD present.
+- ✅ All 7 JSON-LD blocks parse as valid JSON; sitemap parses as valid XML (147 URLs, 42 hreflang links, 7 core blocks with 6 alternates each).
+- ✅ `node --check` passes for every `src/js/*.js`; all HTML parses.
+- ✅ `ai-catalog.json`, `agent-card.json`, and `manifest.json` validate as JSON.
+- ✅ Simulated `?locale=zh` resolution: `initI18n()` selects `zh` and renders `浏览器`.
+- ⚠️ Browser-level visual verification of localized meta tags and share previews still recommended.
+
+### ⏭️ Next Recommended Steps
+1. Submit the updated sitemap in Google Search Console / Bing Webmaster Tools and request re-indexing of core routes.
+2. Validate rich results with the Schema.org validator and test social previews (Open Graph/Twitter).
+3. Consider adding `og:image` per mode (Explorer/Compare/Learn/Translate/Agent) for richer share cards.

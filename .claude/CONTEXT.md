@@ -81,7 +81,16 @@
     - ✅ Navbar language switcher injected globally, persisted via `localStorage` (`webisaurus-locale`) with `navigator.languages` auto-detection
     - ✅ `data-i18n`, `data-i18n-placeholder`, `data-i18n-title`, `data-i18n-aria-label` attribute engine with English fallback
     - ✅ Localized navigation, buttons, placeholders, concept/category names, command palette, Learn, Translate, Agent, privacy and terms framing
-    - ✅ Sets `<html lang>` dynamically for accessibility; cache bumped to `webisaurus-static-v8`
+    - ✅ Sets `<html lang>` dynamically for accessibility; cache bumped to `webisaurus-static-v9`
+    - ✅ Crawlable locale URLs via `?locale=<code>` (URL wins over stored preference; switcher keeps the address bar shareable)
+    - ✅ Localized meta descriptions, page titles, Open Graph titles/descriptions, and `og:locale`
+
+12. **SEO & AISEO (Multilingual)**:
+    - ✅ Every page has a unique meta description/keywords, canonical URL, Open Graph + Twitter Card tags, and JSON-LD (`WebSite` + `Organization` + `WebApplication` on the home page; `WebPage` + `BreadcrumbList` elsewhere) with `inLanguage`/`availableLanguage`
+    - ✅ `hreflang` alternates (`en`, `ru`, `id`, `zh`, `es`, `x-default`) in each page head and `xhtml:link` alternates on the 7 core sitemap entries
+    - ✅ `<link rel="alternate" type="text/markdown" href="/llms.txt">` on every page for answer engines
+    - ✅ `llms.txt` documents endpoints, locales, and structured content; `robots.txt` explicitly welcomes major AI crawlers and points to the LLM guide, AI catalog, agent card, and sitemap
+    - ✅ `.well-known/ai-catalog.json` and `agent-card.json` declare the 5 supported languages and localization URL template
 
 ---
 

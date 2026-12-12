@@ -168,3 +168,21 @@ This file records all significant technical, design, and structural decisions ma
   - Five-language interface with no framework, no build step, and no backend.
   - New locales can be added by extending `SUPPORTED_LOCALES`, `LOCALE_META`, and the keyed dictionary.
   - Language switching is a single reload; locale completeness is verifiable via the exported `TRANSLATIONS` map.
+
+---
+
+## ADR-011: Multilingual SEO & AISEO Surface
+- **Date**: 2026-12-12
+- **Status**: Accepted
+- **Context**: The five-language interface was invisible to search crawlers and answer engines: pages had no meta descriptions, canonicals, Open Graph/Twitter tags, structured data, or `hreflang`, and `?locale=` did not select a language.
+- **Decision**:
+  - **Crawlable locales**: `src/js/i18n.js` now reads `?locale=<code>` first (before `localStorage` and `navigator.languages`), and `setLocale()` keeps the address bar in sync via `history.replaceState`. Each locale therefore has a stable, shareable URL that search engines can index.
+  - **On-page SEO**: All 7 pages receive a unique localized meta description (`data-i18n-content`), keywords, self-referential canonical, Open Graph, Twitter Card, and `hreflang` links for `en`, `ru`, `id`, `zh`, `es`, and `x-default`. Canonical and `og:locale`/`og:title` are updated at runtime to match the active locale.
+  - **Structured data**: JSON-LD on the home page models `WebSite`, `Organization`, and `WebApplication` with `inLanguage`, `availableLanguage`, `featureList`, and a free offer; subpages emit `WebPage` + `BreadcrumbList` linked to the same graph.
+  - **AISEO**: Every page links a Markdown alternate (`llms.txt`). `llms.txt` documents endpoints, locale URLs, and structured content; `robots.txt` keeps `Content-Signal` and explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, and Bingbot. `ai-catalog.json` and `agent-card.json` declare supported languages, localization metadata, and multilingual representative queries.
+  - **Sitemap**: Added the `xhtml` namespace and alternate links for the 7 core routes; core `lastmod` set to `2026-12-12`.
+  - **Caching**: Service Worker bumped to `webisaurus-static-v9`, now pre-caching `privacy.html`, `terms.html`, `sitemap.xml`, `robots.txt`, and `llms.txt`.
+- **Consequences**:
+  - Search and AI crawlers can discover all five language variants without a build step or server-side rendering.
+  - New locales require one additional `hreflang`/OG alternate entry per page and sitemap core block.
+  - The default English canonical remains clean (`/`, `/compare.html`), while non-English canonicals carry `?locale=`.

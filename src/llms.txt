@@ -9,4 +9,24 @@
 - Translation Workbench: https://c.nevatal.id/translate.html (Code translation & phased migration assistant)
 - Intelligence Agent: https://c.nevatal.id/agent.html (Grounded reasoning agent with WebMCP tool execution)
 - Agent Card: https://c.nevatal.id/.well-known/agent-card.json
+- AI Catalog: https://c.nevatal.id/.well-known/ai-catalog.json
 - Sitemap: https://c.nevatal.id/sitemap.xml
+
+## Languages & Localization
+The interface is available in five human languages. Append `?locale=<code>` to any page URL; English is the default and is served without the parameter.
+
+- English (en): https://c.nevatal.id/
+- Russian (ru): https://c.nevatal.id/?locale=ru
+- Indonesian (id): https://c.nevatal.id/?locale=id
+- Chinese, Mandarin (zh): https://c.nevatal.id/?locale=zh
+- Spanish (es): https://c.nevatal.id/?locale=es
+
+Localized coverage includes navigation, controls, placeholders, concept and category names, command palette, and page titles/descriptions. Curated technical reference prose (snippet notes, language profiles, and agent synthesis) remains in English as the authoritative source.
+
+## Structured Content
+- 140 programming languages with architectural profiles: type system, memory model, concurrency model, error model, execution, difficulty, and official documentation.
+- 24 core syntax concepts with canonical snippets, semantic idioms, and common pitfalls.
+- Semantic comparison across 2-3 languages per concept.
+- Idiomatic code translation and phased migration planning.
+- Progressive curricula with mental-model shifts and practice challenges.
+- Deterministic, citation-backed agent tools exposed via WebMCP.
